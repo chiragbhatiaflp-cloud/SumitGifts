@@ -8,8 +8,8 @@
 (function (global) {
   'use strict';
 
-  var SUPABASE_URL = 'https://YOUR_PROJECT_ID.supabase.co';
-  var SUPABASE_ANON_KEY = 'YOUR_SUPABASE_ANON_KEY';
+  var SUPABASE_URL = 'https://qbknuezkfvobytexrccj.supabase.co';
+  var SUPABASE_ANON_KEY = 'sb_publishable_ghPDbq0l_-U1Hn5XPvdeZw_3tL2Hpxy';
 
   var isConfigured =
     SUPABASE_URL.indexOf('YOUR_PROJECT_ID') === -1 &&
