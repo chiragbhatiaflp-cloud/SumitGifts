@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign Up — Sumit Gifts</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Azeret+Mono:wght@700&family=Overpass:wght@500;700;800&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/sections.css">
+  <link rel="stylesheet" href="css/auth.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a href="index.html" class="brand">
+        <span class="brand__mark" aria-hidden="true">S</span>
+        <span class="brand__text">
+          <span class="brand__name">Sumit Gifts</span>
+          <span class="brand__tag">GIFTS · GEAR · PRINT</span>
+        </span>
+      </a>
+      <div class="header-actions">
+        <a href="index.html" class="chunky-btn chunky-btn--secondary">
+          <span class="material-symbols-outlined" aria-hidden="true">storefront</span>
+          <span>Back to Shop</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="auth-page bg-dots">
+    <div class="auth-shell">
+      <div class="auth-card">
+        <div class="auth-card__head">
+          <span class="badge badge--green-solid" style="width:fit-content;">GMAIL + 6-DIGIT OTP</span>
+          <h1 class="auth-card__title">Create Account</h1>
+          <p class="auth-card__sub">Sign up with your Gmail address. We'll send a 6-digit OTP to verify.</p>
+        </div>
+
+        <div id="auth-alert" class="auth-alert" role="alert"></div>
+
+        <!-- Step 1: Gmail + Password + Confirm -->
+        <div id="signup-step-1" class="auth-step">
+          <form id="signup-form" class="auth-form" novalidate>
+            <div class="field-group">
+              <label for="signup-email" class="field-label">Gmail Address</label>
+              <input id="signup-email" type="email" class="chunky-input" placeholder="yourname@gmail.com" autocomplete="email" required>
+            </div>
+
+            <div class="field-group">
+              <label for="signup-password" class="field-label">Password (min 6 characters)</label>
+              <input id="signup-password" type="password" class="chunky-input" placeholder="Create password" autocomplete="new-password" required>
+            </div>
+
+            <div class="field-group">
+              <label for="signup-confirm" class="field-label">Confirm Password</label>
+              <input id="signup-confirm" type="password" class="chunky-input" placeholder="Repeat password" autocomplete="new-password" required>
+            </div>
+
+            <button id="signup-submit" type="submit" class="chunky-btn chunky-btn--lg chunky-btn--primary" style="width:100%;">
+              Create Account &amp; Send OTP
+            </button>
+          </form>
+        </div>
+
+        <!-- Step 2: 6-Digit Email OTP -->
+        <div id="signup-step-2" class="auth-step" hidden>
+          <form id="otp-form" class="auth-form" novalidate>
+            <p style="margin:0;font-size:0.92rem;font-weight:700;">
+              Enter the 6-digit OTP sent to <span id="otp-email-label" style="color:var(--color-primary);"></span>
+            </p>
+
+            <div class="field-group">
+              <label for="signup-otp" class="field-label">6-Digit OTP Code</label>
+              <input id="signup-otp" type="text" inputmode="numeric" maxlength="6" class="chunky-input chunky-input--otp" placeholder="000000" autocomplete="one-time-code" required>
+            </div>
+
+            <button id="otp-verify-btn" type="submit" class="chunky-btn chunky-btn--lg chunky-btn--green" style="width:100%;">
+              Verify 6-Digit OTP
+            </button>
+
+            <div class="otp-actions">
+              <button type="button" id="otp-resend-btn" class="otp-resend-btn">Resend 6-Digit OTP</button>
+              <button type="button" id="otp-change-email" class="otp-resend-btn" style="color:var(--color-ink);">Change Gmail</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="auth-links">
+          <a href="login.html">Already have an account? Login</a>
+          <a href="forgot-password.html">Forgot password?</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabase-config.js"></script>
+  <script src="js/auth-pages.js"></script>
+</body>
+</html>

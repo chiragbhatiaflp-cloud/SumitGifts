@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Orders — Sumit Gifts</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Azeret+Mono:wght@700&family=Overpass:wght@500;700;800&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/sections.css">
+  <link rel="stylesheet" href="css/auth.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a href="index.html" class="brand">
+        <span class="brand__mark" aria-hidden="true">S</span>
+        <span class="brand__text">
+          <span class="brand__name">Sumit Gifts</span>
+          <span class="brand__tag">GIFTS · GEAR · PRINT</span>
+        </span>
+      </a>
+      <div class="header-actions">
+        <a href="index.html" class="chunky-btn chunky-btn--secondary">
+          <span class="material-symbols-outlined" aria-hidden="true">storefront</span>
+          <span>Shop</span>
+        </a>
+        <button id="orders-logout-btn" type="button" class="chunky-btn chunky-btn--accent">
+          <span class="material-symbols-outlined" aria-hidden="true">logout</span>
+          <span>Logout</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="orders-page bg-dots">
+    <div class="container">
+      <div class="section-head-row">
+        <div>
+          <span class="badge badge--accent" style="margin-bottom:8px;">CUSTOMER ACCOUNT</span>
+          <h1 class="section-heading">My Orders</h1>
+        </div>
+        <p id="orders-user-email" class="stock-label"></p>
+      </div>
+
+      <div id="orders-alert" class="auth-alert" role="alert" style="margin-top:16px;"></div>
+      <div id="orders-list" class="orders-grid">
+        <div class="order-card">
+          <p style="margin:0;font-weight:700;">Loading your orders...</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabase-config.js"></script>
+  <script src="js/orders-page.js"></script>
+</body>
+</html>

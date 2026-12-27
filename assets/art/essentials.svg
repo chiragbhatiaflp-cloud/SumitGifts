@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 320" role="img" aria-label="Insulated matte steel flask, hardcover dot-grid journal, brass pen, and leather keychain">
+  <defs>
+    <pattern id="grid-ess" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M24 0 H0 V24" fill="none" stroke="#1E40AF" stroke-width="1.5" opacity="0.16"/>
+    </pattern>
+  </defs>
+  <rect width="480" height="320" fill="#DBEAFE"/>
+  <rect width="480" height="320" fill="url(#grid-ess)"/>
+  <rect x="0" y="246" width="480" height="74" fill="#FFE135" stroke="#111111" stroke-width="5"/>
+
+  <!-- Hardcover Dot-Grid Journal -->
+  <g transform="translate(184,56) rotate(-5)">
+    <rect x="10" y="10" width="160" height="202" rx="8" fill="#111111"/>
+    <rect x="0" y="0" width="160" height="202" rx="8" fill="#FFFFFF" stroke="#111111" stroke-width="5"/>
+    <rect x="0" y="0" width="24" height="202" rx="4" fill="#1E40AF" stroke="#111111" stroke-width="5"/>
+    <rect x="44" y="34" width="96" height="44" rx="4" fill="#FFE135" stroke="#111111" stroke-width="4"/>
+    <text x="92" y="61" font-family="monospace" font-size="13" font-weight="700" text-anchor="middle" fill="#111111">NOTES</text>
+    <!-- Dot grid preview -->
+    <g fill="#111111" opacity="0.45">
+      <circle cx="52" cy="108" r="3"/><circle cx="76" cy="108" r="3"/><circle cx="100" cy="108" r="3"/><circle cx="124" cy="108" r="3"/>
+      <circle cx="52" cy="132" r="3"/><circle cx="76" cy="132" r="3"/><circle cx="100" cy="132" r="3"/><circle cx="124" cy="132" r="3"/>
+      <circle cx="52" cy="156" r="3"/><circle cx="76" cy="156" r="3"/><circle cx="100" cy="156" r="3"/><circle cx="124" cy="156" r="3"/>
+    </g>
+    <!-- Ribbon Bookmark -->
+    <polygon points="116,196 130,196 130,224 123,216 116,224" fill="#A83E1B" stroke="#111111" stroke-width="3"/>
+  </g>
+
+  <!-- Matte Steel Flask -->
+  <g transform="translate(56,42)">
+    <rect x="10" y="62" width="96" height="178" rx="22" fill="#111111"/>
+    <rect x="26" y="14" width="44" height="36" rx="6" fill="#111111" stroke="#111111" stroke-width="4"/>
+    <path d="M36 14 V6 Q48 -6, 60 6 V14" fill="none" stroke="#111111" stroke-width="7"/>
+    <rect x="18" y="42" width="60" height="18" rx="4" fill="#FFE135" stroke="#111111" stroke-width="4"/>
+    <rect x="0" y="54" width="96" height="178" rx="22" fill="#15803D" stroke="#111111" stroke-width="5"/>
+    <rect x="18" y="76" width="14" height="130" rx="7" fill="#FFFFFF" opacity="0.32"/>
+    <rect x="0" y="138" width="96" height="28" fill="#111111"/>
+    <text x="48" y="157" font-family="monospace" font-size="11" font-weight="700" text-anchor="middle" fill="#FFE135">500 ML</text>
+  </g>
+
+  <!-- Brass Pen -->
+  <g transform="translate(384,54) rotate(14)">
+    <rect x="6" y="6" width="22" height="174" rx="4" fill="#111111"/>
+    <rect x="0" y="0" width="22" height="156" rx="4" fill="#FFE135" stroke="#111111" stroke-width="4"/>
+    <polygon points="0,156 22,156 11,188" fill="#FFFFFF" stroke="#111111" stroke-width="4"/>
+    <polygon points="8,176 14,176 11,188" fill="#111111"/>
+    <rect x="0" y="20" width="22" height="10" fill="#111111"/>
+    <rect x="22" y="18" width="8" height="48" rx="3" fill="#A83E1B" stroke="#111111" stroke-width="3"/>
+  </g>
+
+  <!-- Keychain -->
+  <g transform="translate(332,208)">
+    <circle cx="24" cy="24" r="18" fill="none" stroke="#111111" stroke-width="6"/>
+    <circle cx="24" cy="24" r="18" fill="none" stroke="#FFFFFF" stroke-width="2"/>
+    <rect x="40" y="18" width="66" height="40" rx="8" fill="#111111"/>
+    <rect x="34" y="12" width="66" height="40" rx="8" fill="#A83E1B" stroke="#111111" stroke-width="4"/>
+    <circle cx="48" cy="32" r="5" fill="#FFE135" stroke="#111111" stroke-width="2"/>
+    <text x="74" y="37" font-family="monospace" font-size="11" font-weight="700" text-anchor="middle" fill="#FFFFFF">SG</text>
+  </g>
+</svg>

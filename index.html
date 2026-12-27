@@ -1,0 +1,1180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sumit Gifts — Toys, Essentials, Sports &amp; Custom Printing</title>
+  <meta name="description" content="Sumit Gifts: Toys, everyday essentials, Kashmir willow cricket bats, badminton kits, and same-day custom printing on tees, mugs, and photos.">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Azeret+Mono:wght@700&family=Overpass:wght@500;700;800&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+
+  <!-- Separated Stylesheets -->
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/sections.css">
+  <link rel="stylesheet" href="css/auth.css">
+  <link rel="stylesheet" href="tap-effect.css">
+
+  <!-- Progressive enhancement: show gift-box preloader only when JS runs and motion is allowed -->
+  <script>
+    (function () {
+      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!reduce) {
+        document.documentElement.classList.add('preloader-active');
+        // Hard failsafe so page is NEVER trapped behind the preloader
+        window.__preloaderFailsafe = setTimeout(function () {
+          document.documentElement.classList.remove('preloader-active');
+          if (document.body) document.body.classList.remove('preloader-lock');
+        }, 3200);
+      }
+    })();
+  </script>
+</head>
+<body>
+
+  <!-- Preloader: Shaking Gift Box + Confetti Reveal -->
+  <div id="preloader" class="preloader" aria-hidden="true">
+    <div class="preloader__confetti" id="preloader-confetti"></div>
+    <div class="preloader__stage">
+      <div class="preloader__box" id="preloader-box">
+        <div class="preloader__lid" id="preloader-lid">
+          <div class="preloader__bow"></div>
+        </div>
+        <div class="preloader__body"></div>
+      </div>
+    </div>
+    <div class="preloader__label">Sumit Gifts</div>
+    <div class="preloader__sub">Unwrapping Your Storefront…</div>
+    <button type="button" class="preloader__skip" id="preloader-skip">Skip</button>
+  </div>
+
+  <!-- Custom Cursor (Desktop Pointer Only) -->
+  <div class="custom-cursor" id="custom-cursor" aria-hidden="true">
+    <div class="custom-cursor__ring" id="cursor-ring"><span id="cursor-label"></span></div>
+    <div class="custom-cursor__dot" id="cursor-dot"></div>
+  </div>
+
+  <!-- Top Storefront Announcement Bar -->
+  <div class="announce-bar">
+    <div class="container announce-bar__inner">
+      <span>SAME-DAY CUSTOM PRINTING ON TEES, MUGS &amp; PHOTOS</span>
+      <span>OPEN DAILY 10 AM – 9 PM</span>
+    </div>
+  </div>
+
+  <!-- Sticky Chunky Header -->
+  <header class="site-header" id="site-header">
+    <div class="container site-header__inner">
+      <a href="#top" class="brand" data-cursor-label="HOME">
+        <span class="brand__mark" aria-hidden="true">S</span>
+        <span class="brand__text">
+          <span class="brand__name">Sumit Gifts</span>
+          <span class="brand__tag">GIFTS · GEAR · PRINT</span>
+        </span>
+      </a>
+
+      <nav class="primary-nav" aria-label="Primary departments">
+        <a href="#toys" class="nav-link" data-nav-link>Toys</a>
+        <a href="#essentials" class="nav-link" data-nav-link>Essentials</a>
+        <a href="#sports" class="nav-link" data-nav-link>Sports &amp; Gaming</a>
+        <a href="#printing" class="nav-link nav-link--highlight" data-nav-link>Custom Print</a>
+        <a href="#about" class="nav-link" data-nav-link>About Us</a>
+      </nav>
+
+      <div class="header-actions">
+        <div id="auth-header-slot" class="auth-nav-pill">
+          <a href="login.html" class="chunky-btn chunky-btn--sm chunky-btn--secondary">Login</a>
+          <a href="signup.html" class="chunky-btn chunky-btn--sm chunky-btn--accent">Sign Up</a>
+        </div>
+
+        <a href="#printing" class="chunky-btn chunky-btn--primary header-print-cta magnetic">
+          <span class="material-symbols-outlined" aria-hidden="true">print</span>
+          <span>Print Studio</span>
+        </a>
+
+        <button id="cart-button" type="button" aria-label="Open shopping bag" class="chunky-btn cart-btn magnetic" data-cursor-label="BAG">
+          <span class="material-symbols-outlined" aria-hidden="true">shopping_bag</span>
+          <span id="cart-count" class="cart-badge tabular-nums" role="status" aria-live="polite">2</span>
+        </button>
+
+        <button id="menu-button" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-nav" class="chunky-btn menu-btn">
+          <span class="material-symbols-outlined" aria-hidden="true">menu</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile departments" hidden>
+      <a href="#departments">Departments</a>
+      <a href="#toys">Toys</a>
+      <a href="#essentials">Essentials</a>
+      <a href="#sports">Sports &amp; Gaming</a>
+      <a href="#printing">Custom Print Studio</a>
+      <a href="#about">About Us &amp; Shop</a>
+    </nav>
+
+    <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+  </header>
+
+  <main id="top">
+    <!-- HERO SECTION -->
+    <section class="hero bg-grid" aria-labelledby="hero-heading">
+      <div class="container hero__grid">
+        <div class="hero__copy">
+          <span class="badge badge--thick badge--accent" role="status">
+            <span class="material-symbols-outlined" aria-hidden="true">storefront</span>
+            <span>YOUR NEIGHBORHOOD GIFT &amp; PRINT SHOP</span>
+          </span>
+
+          <h1 id="hero-heading" class="hero__title" data-split-hero>
+            Bold Gifts, Play Gear &amp; Custom Prints.
+          </h1>
+
+          <p class="hero__desc">
+            From wooden toys and everyday essentials to Kashmir willow cricket bats, badminton sets, and same-day custom printing on tees, mugs, and photos.
+          </p>
+
+          <div class="hero__ctas">
+            <a href="#departments" class="chunky-btn chunky-btn--lg chunky-btn--primary magnetic">
+              <span>Explore Departments</span>
+              <span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span>
+            </a>
+            <a href="#printing" class="chunky-btn chunky-btn--lg chunky-btn--secondary magnetic">
+              <span class="material-symbols-outlined" aria-hidden="true">palette</span>
+              <span>Start Custom Print</span>
+            </a>
+          </div>
+
+          <div class="hero__chips">
+            <span class="hero__chip">
+              <span class="material-symbols-outlined" aria-hidden="true">bolt</span>
+              30-Min Photo Prints
+            </span>
+            <span class="hero__chip">
+              <span class="material-symbols-outlined" aria-hidden="true">card_giftcard</span>
+              Free Gift Wrapping
+            </span>
+            <span class="hero__chip">
+              <span class="material-symbols-outlined" aria-hidden="true">verified</span>
+              Zero Minimum Order
+            </span>
+          </div>
+        </div>
+
+        <!-- Right Hero Chunky Frame hosting Three.js 3D Scene -->
+        <div class="chunky-frame-lg hero__frame" id="hero-frame">
+          <div class="hero__frame-head">
+            <span>PRINT STUDIO // FEATURED</span>
+            <span class="badge badge--green-solid">SAME DAY</span>
+          </div>
+
+          <div class="hero__stage" id="hero-stage" data-cursor-label="MOVE">
+            <img
+              src="assets/art/hero-fallback.svg"
+              alt="Custom printed white cotton t-shirt, ceramic mug, framed photo print, cricket bat, and gift box at Sumit Gifts"
+              class="hero__fallback-img"
+            >
+            <canvas id="hero-3d-canvas" aria-label="Interactive 3D showcase of a floating gift box, mug, cricket bat, and shuttlecock"></canvas>
+            <span class="hero__stage-hint" id="hero-stage-hint">MOVE CURSOR TO ORBIT</span>
+          </div>
+
+          <div class="hero__frame-foot">
+            <div>
+              <p class="hero__frame-title">Tees, Mugs &amp; Photo Frames</p>
+              <p class="hero__frame-sub">Bring a photo or pick a graphic in-store.</p>
+            </div>
+            <a href="#printing" aria-label="Jump to Custom Printing section" class="chunky-btn chunky-btn--ink magnetic" style="width:44px;height:44px;padding:0;flex-shrink:0;">
+              <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MARQUEE 1 -->
+    <div class="marquee marquee--yellow" aria-hidden="true">
+      <div class="marquee__track">
+        <div class="marquee__group">
+          <span>SAME-DAY CUSTOM PRINTING</span><span class="marquee__dot"></span>
+          <span>WOODEN TOYS &amp; GAMES</span><span class="marquee__dot"></span>
+          <span>KASHMIR WILLOW CRICKET BATS</span><span class="marquee__dot"></span>
+          <span>ZERO MINIMUM ORDER</span><span class="marquee__dot"></span>
+          <span>FREE GIFT WRAPPING</span><span class="marquee__dot"></span>
+        </div>
+        <div class="marquee__group">
+          <span>SAME-DAY CUSTOM PRINTING</span><span class="marquee__dot"></span>
+          <span>WOODEN TOYS &amp; GAMES</span><span class="marquee__dot"></span>
+          <span>KASHMIR WILLOW CRICKET BATS</span><span class="marquee__dot"></span>
+          <span>ZERO MINIMUM ORDER</span><span class="marquee__dot"></span>
+          <span>FREE GIFT WRAPPING</span><span class="marquee__dot"></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- DEPARTMENTS: Pinned Horizontal Scroll + 3D Flip & Tilt -->
+    <section id="departments" class="departments bg-dots" aria-labelledby="dept-heading">
+      <div class="container departments__inner">
+        <div class="section-head-row">
+          <div>
+            <span class="section-kicker">SHOP BY AISLE</span>
+            <h2 id="dept-heading" class="section-heading">Four Chunky Departments</h2>
+          </div>
+          <p class="section-sub">
+            Click any framed aisle below to jump straight to featured gear, gift picks, or our custom print counter.
+          </p>
+        </div>
+
+        <div class="dept-progress" aria-hidden="true">
+          <span>SCROLL AISLES</span>
+          <div class="dept-progress__bar"><span class="dept-progress__fill" id="dept-progress-fill"></span></div>
+          <span id="dept-counter">01 / 04</span>
+        </div>
+
+        <div class="dept-viewport" id="dept-viewport">
+          <div class="dept-track" id="dept-track">
+            <!-- Card 1: Toys -->
+            <a href="#toys" class="dept-card tilt-card" data-cursor-label="EXPLORE">
+              <div class="dept-card__glare"></div>
+              <div class="dept-card__head">
+                <div>
+                  <span class="dept-card__aisle">AISLE // PLAY</span>
+                  <h3 class="dept-card__title">Toys</h3>
+                </div>
+                <span class="dept-card__icon dept-card__icon--yellow">
+                  <span class="material-symbols-outlined" aria-hidden="true">toys</span>
+                </span>
+              </div>
+              <div class="dept-card__media dept-card__media--contain">
+                <img src="assets/art/toys-box.jpg" alt="Playful box overflowing with a teddy bear, green dinosaur, toy car, blocks, and rocket" width="480" height="480" loading="lazy">
+              </div>
+              <p class="dept-card__desc">
+                Board games, wooden puzzles, RC racers, and collectible action figures.
+              </p>
+              <div class="dept-card__foot">
+                <span>SHOP TOYS</span>
+                <span class="material-symbols-outlined" aria-hidden="true">arrow_outward</span>
+              </div>
+            </a>
+
+            <!-- Card 2: Essentials -->
+            <a href="#essentials" class="dept-card tilt-card" data-cursor-label="EXPLORE">
+              <div class="dept-card__glare"></div>
+              <div class="dept-card__head">
+                <div>
+                  <span class="dept-card__aisle">AISLE // DAILY</span>
+                  <h3 class="dept-card__title">Essentials</h3>
+                </div>
+                <span class="dept-card__icon dept-card__icon--blue">
+                  <span class="material-symbols-outlined" aria-hidden="true">backpack</span>
+                </span>
+              </div>
+              <div class="dept-card__media">
+                <img src="assets/art/essentials.svg" alt="Insulated flask, hardcover notebook, brass pen, and keychain" width="480" height="320" loading="lazy">
+              </div>
+              <p class="dept-card__desc">
+                Insulated bottles, desk stationery, leather keychains, and gift wrap.
+              </p>
+              <div class="dept-card__foot">
+                <span>SHOP ESSENTIALS</span>
+                <span class="material-symbols-outlined" aria-hidden="true">arrow_outward</span>
+              </div>
+            </a>
+
+            <!-- Card 3: Sports & Gaming -->
+            <a href="#sports" class="dept-card tilt-card" data-cursor-label="EXPLORE">
+              <div class="dept-card__glare"></div>
+              <div class="dept-card__head">
+                <div>
+                  <span class="dept-card__aisle dept-card__aisle--green">AISLE // MATCH</span>
+                  <h3 class="dept-card__title">Sports &amp; Gaming</h3>
+                </div>
+                <span class="dept-card__icon dept-card__icon--green">
+                  <span class="material-symbols-outlined" aria-hidden="true">sports_cricket</span>
+                </span>
+              </div>
+              <div class="dept-card__media">
+                <img src="assets/art/sports.svg" alt="Kashmir willow cricket bat, cricket ball, badminton rackets, and shuttlecocks" width="480" height="320" loading="lazy">
+              </div>
+              <p class="dept-card__desc">
+                Cricket bats, badminton rackets, shuttlecocks, carrom, and tabletop sets.
+              </p>
+              <div class="dept-card__foot">
+                <span>SHOP SPORTS GEAR</span>
+                <span class="material-symbols-outlined" aria-hidden="true">arrow_outward</span>
+              </div>
+            </a>
+
+            <!-- Card 4: Custom Printing -->
+            <a href="#printing" class="dept-card dept-card--featured tilt-card" data-cursor-label="PRINT">
+              <div class="dept-card__glare"></div>
+              <div class="dept-card__head">
+                <div>
+                  <span class="dept-card__aisle">STUDIO // CUSTOM</span>
+                  <h3 class="dept-card__title">Custom Printing</h3>
+                </div>
+                <span class="dept-card__icon dept-card__icon--white">
+                  <span class="material-symbols-outlined" aria-hidden="true">print</span>
+                </span>
+              </div>
+              <div class="dept-card__media">
+                <img src="assets/art/print-studio.svg" alt="Custom printed t-shirt, mug, and photo frame" width="480" height="320" loading="lazy">
+              </div>
+              <p class="dept-card__desc">
+                High-res prints on cotton t-shirts, ceramic mugs, and glossy photo frames.
+              </p>
+              <div class="dept-card__foot">
+                <span>OPEN PRINT STUDIO</span>
+                <span class="material-symbols-outlined" aria-hidden="true">arrow_outward</span>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MARQUEE 2 -->
+    <div class="marquee marquee--blue marquee--reverse" aria-hidden="true">
+      <div class="marquee__track">
+        <div class="marquee__group">
+          <span>CUSTOM TEES FROM ₹399</span><span class="marquee__dot"></span>
+          <span>CERAMIC &amp; MAGIC MUGS FROM ₹249</span><span class="marquee__dot"></span>
+          <span>300 GSM PHOTO PRINTS FROM ₹49</span><span class="marquee__dot"></span>
+          <span>UPLOAD &amp; PREVIEW LIVE</span><span class="marquee__dot"></span>
+        </div>
+        <div class="marquee__group">
+          <span>CUSTOM TEES FROM ₹399</span><span class="marquee__dot"></span>
+          <span>CERAMIC &amp; MAGIC MUGS FROM ₹249</span><span class="marquee__dot"></span>
+          <span>300 GSM PHOTO PRINTS FROM ₹49</span><span class="marquee__dot"></span>
+          <span>UPLOAD &amp; PREVIEW LIVE</span><span class="marquee__dot"></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- CUSTOM PRINTING STUDIO: Pinned Morphing Stage + Live Photo Upload -->
+    <section id="printing" class="print-studio bg-grid" aria-labelledby="printing-heading">
+      <div class="container">
+        <div class="section-head-row print-studio__header">
+          <div>
+            <span class="badge badge--accent" style="margin-bottom:8px;">CUSTOM PRINTING STUDIO</span>
+            <h2 id="printing-heading" class="section-heading">Print Your Own T-Shirts, Mugs &amp; Photos</h2>
+          </div>
+          <p class="section-sub">
+            Pick a surface below to see specs, turnaround time, and instant pricing. Zero minimum order—print one gift or fifty.
+          </p>
+        </div>
+
+        <div class="chunky-frame-lg studio-shell">
+          <!-- Left: Tabs + Photo Upload Zone -->
+          <div class="studio-tabs">
+            <span class="section-kicker" style="color:var(--color-on-surface-variant);">SELECT PRINT SURFACE</span>
+
+            <button type="button" class="chunky-btn studio-tab" data-print-tab="tshirts" aria-pressed="true">
+              <span class="studio-tab__left">
+                <span class="material-symbols-outlined" aria-hidden="true">checkroom</span>
+                <span>
+                  <span class="studio-tab__title" style="display:block;">Custom T-Shirts</span>
+                  <span class="studio-tab__meta" style="display:block;">FROM ₹399 · DTF &amp; VINYL</span>
+                </span>
+              </span>
+              <span class="material-symbols-outlined" aria-hidden="true">chevron_right</span>
+            </button>
+
+            <button type="button" class="chunky-btn studio-tab" data-print-tab="mugs" aria-pressed="false">
+              <span class="studio-tab__left">
+                <span class="material-symbols-outlined" aria-hidden="true">local_cafe</span>
+                <span>
+                  <span class="studio-tab__title" style="display:block;">Custom Mugs</span>
+                  <span class="studio-tab__meta" style="display:block;">FROM ₹249 · MATTE &amp; MAGIC</span>
+                </span>
+              </span>
+              <span class="material-symbols-outlined" aria-hidden="true">chevron_right</span>
+            </button>
+
+            <button type="button" class="chunky-btn studio-tab" data-print-tab="photos" aria-pressed="false">
+              <span class="studio-tab__left">
+                <span class="material-symbols-outlined" aria-hidden="true">photo_frame</span>
+                <span>
+                  <span class="studio-tab__title" style="display:block;">Photo Printing</span>
+                  <span class="studio-tab__meta" style="display:block;">FROM ₹49 · GLOSSY &amp; FRAMED</span>
+                </span>
+              </span>
+              <span class="material-symbols-outlined" aria-hidden="true">chevron_right</span>
+            </button>
+
+            <!-- Live Photo Upload Box -->
+            <div class="studio-upload" id="studio-dropzone">
+              <p class="studio-upload__title">Try Your Photo Live</p>
+              <input type="file" id="photo-upload-input" accept="image/*" class="sr-only">
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <label for="photo-upload-input" class="chunky-btn chunky-btn--sm chunky-btn--accent" style="cursor:pointer;">
+                  <span class="material-symbols-outlined" aria-hidden="true" style="font-size:1rem;">upload</span>
+                  <span>Upload Photo</span>
+                </label>
+                <button type="button" id="photo-clear-btn" class="chunky-btn chunky-btn--sm chunky-btn--secondary" hidden>
+                  Clear
+                </button>
+              </div>
+              <div class="studio-presets" aria-label="Built-in sample graphics">
+                <button type="button" class="preset-btn is-active" data-preset="bolt">Bolt</button>
+                <button type="button" class="preset-btn" data-preset="match">Match</button>
+                <button type="button" class="preset-btn" data-preset="sunset">Sunset</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Center: Live Morphing SVG Mockup -->
+          <div class="studio-preview">
+            <div class="studio-preview__top">
+              <span class="badge badge--surface" id="studio-surface-badge">LIVE MOCKUP // TEE</span>
+              <button type="button" class="magic-toggle" id="magic-mug-toggle" aria-pressed="false" hidden>
+                <span class="material-symbols-outlined" aria-hidden="true" style="font-size:0.95rem;">local_fire_department</span>
+                <span>Hot Tea Reveal</span>
+              </button>
+            </div>
+
+            <div class="studio-morph-wrap">
+              <svg id="studio-morph-svg" viewBox="0 0 320 320" role="img" aria-label="Live custom print mockup preview">
+                <defs>
+                  <!-- Clip paths per product surface -->
+                  <clipPath id="clip-tshirts">
+                    <rect x="114" y="106" width="92" height="106" rx="4"/>
+                  </clipPath>
+                  <clipPath id="clip-mugs">
+                    <rect x="92" y="122" width="112" height="96" rx="6"/>
+                  </clipPath>
+                  <clipPath id="clip-photos">
+                    <rect x="78" y="68" width="164" height="156" rx="2"/>
+                  </clipPath>
+                </defs>
+
+                <!-- Secondary details toggled per product -->
+                <g id="mockup-mug-handle" opacity="0" style="transform-origin:220px 168px;">
+                  <path d="M214 126 H244 C272 126, 272 206, 244 206 H214" fill="none" stroke="#111111" stroke-width="26" stroke-linejoin="round"/>
+                  <path d="M214 126 H244 C272 126, 272 206, 244 206 H214" fill="none" stroke="#FFFFFF" stroke-width="12" stroke-linejoin="round"/>
+                </g>
+
+                <!-- Main Morphable Silhouette Path -->
+                <path
+                  id="mockup-base-shape"
+                  d="M92,46 L130,36 Q160,72 190,36 L228,46 L296,102 L262,148 L226,120 L226,282 L94,282 L94,120 L58,148 L24,102 Z"
+                  fill="#FFFFFF"
+                  stroke="#111111"
+                  stroke-width="7"
+                  stroke-linejoin="round"
+                />
+
+                <!-- Mug Top Rim / Liquid -->
+                <g id="mockup-mug-rim" opacity="0">
+                  <ellipse cx="148" cy="100" rx="70" ry="15" fill="#F3F2EE" stroke="#111111" stroke-width="5"/>
+                  <ellipse cx="148" cy="101" rx="56" ry="9" fill="#4A2B18" stroke="#111111" stroke-width="3"/>
+                </g>
+
+                <!-- Frame Inner Mat -->
+                <rect id="mockup-frame-mat" x="64" y="54" width="192" height="184" fill="#FFFFFF" stroke="#111111" stroke-width="5" opacity="0"/>
+                <rect id="mockup-frame-caption" x="104" y="250" width="112" height="18" rx="3" fill="#111111" opacity="0"/>
+
+                <!-- Tee Collar Stitching -->
+                <path id="mockup-tee-collar" d="M128,40 Q160,82 192,40" fill="none" stroke="#111111" stroke-width="5" stroke-dasharray="6 5"/>
+
+                <!-- Print Area Backdrop -->
+                <rect id="mockup-print-border" x="114" y="106" width="92" height="106" rx="4" fill="#DBEAFE" stroke="#111111" stroke-width="4" stroke-dasharray="7 5"/>
+
+                <!-- Masked Artwork / Uploaded User Photo -->
+                <g id="mockup-artwork-clip" clip-path="url(#clip-tshirts)">
+                  <!-- Built-in graphic presets -->
+                  <g id="preset-art-bolt">
+                    <rect x="60" y="50" width="200" height="220" fill="#1E40AF"/>
+                    <circle cx="160" cy="158" r="46" fill="#FFE135" stroke="#111111" stroke-width="4"/>
+                    <polygon points="166,118 136,162 158,162 152,198 186,152 162,152" fill="#A83E1B" stroke="#111111" stroke-width="3"/>
+                  </g>
+                  <g id="preset-art-match" opacity="0">
+                    <rect x="60" y="50" width="200" height="220" fill="#15803D"/>
+                    <circle cx="160" cy="148" r="34" fill="#A83E1B" stroke="#111111" stroke-width="4"/>
+                    <path d="M136 124 Q160 148 184 172" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-dasharray="6 5"/>
+                    <text x="160" y="206" font-family="Azeret Mono, monospace" font-size="14" font-weight="700" text-anchor="middle" fill="#FFE135">HOWZAT!</text>
+                  </g>
+                  <g id="preset-art-sunset" opacity="0">
+                    <rect x="60" y="50" width="200" height="220" fill="#FFE135"/>
+                    <circle cx="160" cy="136" r="34" fill="#A83E1B" stroke="#111111" stroke-width="4"/>
+                    <polygon points="74,226 126,152 166,192 198,162 246,226" fill="#1E40AF" stroke="#111111" stroke-width="4"/>
+                  </g>
+
+                  <!-- User Uploaded Photo -->
+                  <image id="mockup-user-photo" href="" x="114" y="106" width="92" height="106" preserveAspectRatio="xMidYMid slice" opacity="0"/>
+                </g>
+
+                <!-- Magic Mug Cold Overlay -->
+                <rect id="mockup-magic-cover" x="88" y="118" width="120" height="104" rx="6" fill="#111111" opacity="0" pointer-events="none"/>
+              </svg>
+            </div>
+
+            <div class="studio-preview__controls">
+              <label class="zoom-control" for="photo-zoom">
+                <span>Zoom</span>
+                <input type="range" id="photo-zoom" min="1" max="2.2" step="0.05" value="1">
+                <span id="photo-zoom-val" class="tabular-nums">100%</span>
+              </label>
+              <span class="stock-label" id="studio-photo-status">Preset: Bolt</span>
+            </div>
+          </div>
+
+          <!-- Right: Active Service Details Panel -->
+          <div class="studio-details">
+            <!-- Panel 1: T-Shirts -->
+            <div id="panel-tshirts" class="print-panel">
+              <div class="print-panel__head">
+                <div>
+                  <span class="section-kicker">APPAREL PRINTING</span>
+                  <h3 class="print-panel__title">240 GSM Combed Cotton Tees</h3>
+                </div>
+                <span class="price-pill tabular-nums">₹399</span>
+              </div>
+              <p class="print-panel__desc">
+                Full-color front or back graphics, team jerseys, birthday slogans, and crisp photo transfers that stay wash-fast.
+              </p>
+              <div class="specs-grid">
+                <div class="spec-box">
+                  <p class="spec-box__label">SIZES</p>
+                  <p class="spec-box__val">XS to 3XL</p>
+                </div>
+                <div class="spec-box">
+                  <p class="spec-box__label">TURNAROUND</p>
+                  <p class="spec-box__val">4 Hours</p>
+                </div>
+                <div class="spec-box">
+                  <p class="spec-box__label">MIN ORDER</p>
+                  <p class="spec-box__val">1 Piece</p>
+                </div>
+              </div>
+              <div>
+                <button type="button" class="chunky-btn chunky-btn--lg chunky-btn--primary add-to-bag magnetic" data-product-id="custom-tee">
+                  <span class="material-symbols-outlined" aria-hidden="true">add_shopping_cart</span>
+                  <span>Book Custom Tee</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Panel 2: Mugs -->
+            <div id="panel-mugs" class="print-panel" hidden>
+              <div class="print-panel__head">
+                <div>
+                  <span class="section-kicker">DRINKWARE PRINTING</span>
+                  <h3 class="print-panel__title">330ml Ceramic &amp; Magic Mugs</h3>
+                </div>
+                <span class="price-pill tabular-nums">₹249</span>
+              </div>
+              <p class="print-panel__desc">
+                Wrap-around sublimation prints on crisp white ceramic, matte black, or heat-reveal magic mugs that unveil your photo with hot tea.
+              </p>
+              <div class="specs-grid">
+                <div class="spec-box">
+                  <p class="spec-box__label">FINISHES</p>
+                  <p class="spec-box__val">Gloss / Magic</p>
+                </div>
+                <div class="spec-box">
+                  <p class="spec-box__label">TURNAROUND</p>
+                  <p class="spec-box__val">2 Hours</p>
+                </div>
+                <div class="spec-box">
+                  <p class="spec-box__label">SAFE FOR</p>
+                  <p class="spec-box__val">Microwave</p>
+                </div>
+              </div>
+              <div>
+                <button type="button" class="chunky-btn chunky-btn--lg chunky-btn--primary add-to-bag magnetic" data-product-id="custom-mug">
+                  <span class="material-symbols-outlined" aria-hidden="true">add_shopping_cart</span>
+                  <span>Book Custom Mug</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Panel 3: Photos -->
+            <div id="panel-photos" class="print-panel" hidden>
+              <div class="print-panel__head">
+                <div>
+                  <span class="section-kicker">PHOTO LAB</span>
+                  <h3 class="print-panel__title">Instant Prints &amp; Chunky Frames</h3>
+                </div>
+                <span class="price-pill tabular-nums">₹49</span>
+              </div>
+              <p class="print-panel__desc">
+                Archival 300 GSM glossy or matte photo prints from 4×6 polaroids up to A3 wall posters, ready with solid wood or acrylic frames.
+              </p>
+              <div class="specs-grid">
+                <div class="spec-box">
+                  <p class="spec-box__label">SIZES</p>
+                  <p class="spec-box__val">4×6 to A3</p>
+                </div>
+                <div class="spec-box">
+                  <p class="spec-box__label">TURNAROUND</p>
+                  <p class="spec-box__val">30 Mins</p>
+                </div>
+                <div class="spec-box">
+                  <p class="spec-box__label">PAPER</p>
+                  <p class="spec-box__val">300 GSM</p>
+                </div>
+              </div>
+              <div>
+                <button type="button" class="chunky-btn chunky-btn--lg chunky-btn--primary add-to-bag magnetic" data-product-id="photo-print">
+                  <span class="material-symbols-outlined" aria-hidden="true">add_shopping_cart</span>
+                  <span>Order Photo Print</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MARQUEE 3 -->
+    <div class="marquee marquee--green" aria-hidden="true">
+      <div class="marquee__track">
+        <div class="marquee__group">
+          <span>MATCH-DAY CRICKET GEAR</span><span class="marquee__dot"></span>
+          <span>CARBON BADMINTON KITS</span><span class="marquee__dot"></span>
+          <span>TOURNAMENT CARROM &amp; CHESS</span><span class="marquee__dot"></span>
+          <span>READY IN-STORE TODAY</span><span class="marquee__dot"></span>
+        </div>
+        <div class="marquee__group">
+          <span>MATCH-DAY CRICKET GEAR</span><span class="marquee__dot"></span>
+          <span>CARBON BADMINTON KITS</span><span class="marquee__dot"></span>
+          <span>TOURNAMENT CARROM &amp; CHESS</span><span class="marquee__dot"></span>
+          <span>READY IN-STORE TODAY</span><span class="marquee__dot"></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- SPORTS & GAMING SECTION: Scroll-Driven Cricket Ball & Shuttlecock Arc -->
+    <section id="sports" class="sports" aria-labelledby="sports-heading">
+      <div class="container">
+        <div class="section-head-row">
+          <div>
+            <span class="section-kicker">SPORTS &amp; GAMING GEAR</span>
+            <h2 id="sports-heading" class="section-heading">Cricket Bats, Badminton &amp; Match Gear</h2>
+          </div>
+          <button type="button" id="view-all-btn" class="chunky-btn chunky-btn--secondary magnetic">
+            <span>View All 32 Items</span>
+            <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Scroll-Driven Motion Paths -->
+      <div class="sports__motion-layer" aria-hidden="true">
+        <svg class="sports__motion-svg" viewBox="0 0 1440 120" preserveAspectRatio="xMidYMid meet">
+          <!-- Cricket Ball Curve -->
+          <path id="cricket-path" d="M-40,95 C260,15 520,120 760,55 C1020,-5 1240,105 1480,40" fill="none" stroke="#111111" stroke-width="3" stroke-dasharray="10 10" opacity="0.28"/>
+          <!-- Shuttlecock Arc -->
+          <path id="shuttle-arc" d="M1480,100 Q720,-45 -40,88" fill="none" stroke="#1E40AF" stroke-width="3" stroke-dasharray="6 10" opacity="0.32"/>
+
+          <!-- Moving Cricket Ball -->
+          <g id="moving-cricket-ball">
+            <circle cx="0" cy="0" r="18" fill="#A83E1B" stroke="#111111" stroke-width="4"/>
+            <path d="M-12,-10 Q0,0 12,10" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-dasharray="4 4"/>
+          </g>
+
+          <!-- Moving Shuttlecock -->
+          <g id="moving-shuttlecock">
+            <polygon points="-14,-8 14,-8 10,-30 -10,-30" fill="#FFFFFF" stroke="#111111" stroke-width="3" stroke-linejoin="round"/>
+            <rect x="-12" y="-10" width="24" height="6" fill="#1E40AF" stroke="#111111" stroke-width="2.5"/>
+            <path d="M-9,-4 Q0,16 9,-4 Z" fill="#FFE135" stroke="#111111" stroke-width="3"/>
+          </g>
+        </svg>
+      </div>
+
+      <div class="container sports__grid">
+        <!-- Product 1: Cricket Bat -->
+        <article class="chunky-frame product-card">
+          <div class="product-card__art">
+            <img src="assets/art/sports-cricket.svg" alt="Kashmir willow cricket bat and red leather ball" width="400" height="200" loading="lazy">
+          </div>
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <div class="product-card__top">
+              <span class="badge badge--green">CRICKET</span>
+              <span class="product-card__price tabular-nums">₹1,499</span>
+            </div>
+            <h3 class="product-card__title">Kashmir Willow Street Bat</h3>
+            <p class="product-card__desc">
+              Full-size scoop profile with thick rubber grip, toe guard, and heavy-tape tennis ball balance.
+            </p>
+          </div>
+          <footer class="product-card__foot">
+            <span class="stock-label">SIZE SH · IN STOCK</span>
+            <button type="button" class="chunky-btn chunky-btn--sm chunky-btn--ink add-to-bag" data-product-id="cricket-bat">
+              Add to Bag
+            </button>
+          </footer>
+        </article>
+
+        <!-- Product 2: Badminton Racket Kit -->
+        <article class="chunky-frame product-card">
+          <div class="product-card__art">
+            <img src="assets/art/sports-badminton.svg" alt="Twin carbon badminton rackets and shuttlecocks" width="400" height="200" loading="lazy">
+          </div>
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <div class="product-card__top">
+              <span class="badge badge--green">BADMINTON</span>
+              <span class="product-card__price tabular-nums">₹1,199</span>
+            </div>
+            <h3 class="product-card__title">Carbon Twin Racket Kit</h3>
+            <p class="product-card__desc">
+              Two lightweight graphite-shaft rackets with a 6-pack of nylon shuttlecocks and zippered carry sleeve.
+            </p>
+          </div>
+          <footer class="product-card__foot">
+            <span class="stock-label">2 RACKETS + 6 SHUTTLES</span>
+            <button type="button" class="chunky-btn chunky-btn--sm chunky-btn--ink add-to-bag" data-product-id="badminton-kit">
+              Add to Bag
+            </button>
+          </footer>
+        </article>
+
+        <!-- Product 3: Tournament Carrom & Chess -->
+        <article class="chunky-frame product-card">
+          <div class="product-card__art">
+            <img src="assets/art/sports-carrom.svg" alt="Tournament birch-ply carrom board with striker and chess pieces" width="400" height="200" loading="lazy">
+          </div>
+          <div style="display:flex;flex-direction:column;gap:8px;">
+            <div class="product-card__top">
+              <span class="badge badge--green">GAMING</span>
+              <span class="product-card__price tabular-nums">₹1,899</span>
+            </div>
+            <h3 class="product-card__title">Tournament Carrom &amp; Chess</h3>
+            <p class="product-card__desc">
+              Smooth birch-ply 32-inch carrom board with acrylic striker, boric powder, and weighted chess coins.
+            </p>
+          </div>
+          <footer class="product-card__foot">
+            <span class="stock-label">32 INCH · IN STOCK</span>
+            <button type="button" class="chunky-btn chunky-btn--sm chunky-btn--ink add-to-bag" data-product-id="carrom-chess">
+              Add to Bag
+            </button>
+          </footer>
+        </article>
+      </div>
+    </section>
+
+    <!-- MARQUEE 4 -->
+    <div class="marquee marquee--ink marquee--reverse" aria-hidden="true">
+      <div class="marquee__track">
+        <div class="marquee__group">
+          <span>WOODEN BLOCKS &amp; RETRO BOTS</span><span class="marquee__dot"></span>
+          <span>MATTE STEEL FLASKS</span><span class="marquee__dot"></span>
+          <span>DOT-GRID JOURNALS</span><span class="marquee__dot"></span>
+          <span>GIFT-WRAPPED FREE AT CHECKOUT</span><span class="marquee__dot"></span>
+        </div>
+        <div class="marquee__group">
+          <span>WOODEN BLOCKS &amp; RETRO BOTS</span><span class="marquee__dot"></span>
+          <span>MATTE STEEL FLASKS</span><span class="marquee__dot"></span>
+          <span>DOT-GRID JOURNALS</span><span class="marquee__dot"></span>
+          <span>GIFT-WRAPPED FREE AT CHECKOUT</span><span class="marquee__dot"></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- SPLIT SPOTLIGHT: Toys & Essentials (Parallax + Stacking + Clip-Path Reveals) -->
+    <section class="spotlight bg-dots" aria-label="Toys and Essentials spotlights">
+      <div class="container spotlight__grid">
+        <!-- Toys Spotlight -->
+        <div id="toys" class="chunky-frame spotlight-card" data-parallax-card="-18">
+          <span class="spotlight-card__sticker spotlight-card__sticker--yellow" data-parallax="26">GIFT WRAP FREE</span>
+          <div style="display:flex;flex-direction:column;gap:16px;">
+            <div class="spotlight-card__head">
+              <span class="badge badge--accent">TOYS AISLE</span>
+              <span class="stock-label">AGES 3–14</span>
+            </div>
+            <h2 class="section-heading">Toys Built for Playtime</h2>
+            <div class="spotlight-card__media spotlight-card__media--wide clip-reveal">
+              <img src="assets/art/toys-banner.jpg" alt="Play, Imagine, Grow — Toys banner with teddy bear, rocket, robot, red car, green dinosaur, blocks, and stacking rings" width="1280" height="720" loading="lazy">
+            </div>
+            <p class="product-card__desc">
+              Chunky wooden building sets, retro tin wind-ups, speed cubes, and family strategy board games wrapped free at checkout.
+            </p>
+            <div class="mini-items">
+              <div class="mini-item stack-item">
+                <div>
+                  <p class="mini-item__name">Retro Wind-Up Bot</p>
+                  <p class="mini-item__price tabular-nums">₹449</p>
+                </div>
+                <button type="button" class="chunky-btn chunky-btn--sm chunky-btn--secondary add-to-bag" data-product-id="windup-bot">Add</button>
+              </div>
+              <div class="mini-item stack-item">
+                <div>
+                  <p class="mini-item__name">60-Pc Wood Blocks</p>
+                  <p class="mini-item__price tabular-nums">₹699</p>
+                </div>
+                <button type="button" class="chunky-btn chunky-btn--sm chunky-btn--secondary add-to-bag" data-product-id="wood-blocks">Add</button>
+              </div>
+            </div>
+          </div>
+          <a href="#departments" class="chunky-btn chunky-btn--primary magnetic" style="width:fit-content;">
+            <span>Browse All Toys</span>
+            <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+          </a>
+        </div>
+
+        <!-- Essentials Spotlight -->
+        <div id="essentials" class="chunky-frame spotlight-card" data-parallax-card="18">
+          <span class="spotlight-card__sticker spotlight-card__sticker--green" data-parallax="-24">DAILY PICKS</span>
+          <div style="display:flex;flex-direction:column;gap:16px;">
+            <div class="spotlight-card__head">
+              <span class="badge badge--green">ESSENTIALS AISLE</span>
+              <span class="stock-label">EVERYDAY PICKS</span>
+            </div>
+            <h2 class="section-heading">Everyday Gift Essentials</h2>
+            <div class="spotlight-card__media clip-reveal">
+              <img src="assets/art/essentials.svg" alt="Matte steel flask, hardcover dot-grid journal, brass pen, and leather keychain" width="480" height="320" loading="lazy">
+            </div>
+            <p class="product-card__desc">
+              Practical desk and carry favorites: double-wall steel flasks, hardcover dot-grid notebooks, brass pens, and gift boxes.
+            </p>
+            <div class="mini-items">
+              <div class="mini-item stack-item">
+                <div>
+                  <p class="mini-item__name">Matte Steel Flask</p>
+                  <p class="mini-item__price tabular-nums">₹599</p>
+                </div>
+                <button type="button" class="chunky-btn chunky-btn--sm chunky-btn--secondary add-to-bag" data-product-id="steel-flask">Add</button>
+              </div>
+              <div class="mini-item stack-item">
+                <div>
+                  <p class="mini-item__name">Dot-Grid Journal</p>
+                  <p class="mini-item__price tabular-nums">₹299</p>
+                </div>
+                <button type="button" class="chunky-btn chunky-btn--sm chunky-btn--secondary add-to-bag" data-product-id="dot-journal">Add</button>
+              </div>
+            </div>
+          </div>
+          <a href="#departments" class="chunky-btn chunky-btn--green magnetic" style="width:fit-content;">
+            <span>Browse Essentials</span>
+            <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+          </a>
+        </div>
+
+        <!-- Real In-Store Product Highlight (ONLY the Almirah photo on the main homepage) -->
+        <div class="chunky-frame-lg almirah-showcase">
+          <button type="button" class="almirah-showcase__media clip-reveal" data-open-almirah data-cursor-label="ZOOM" aria-label="Zoom Real Steel Mini Almirah photo">
+            <img src="assets/shop/13-steel-almirah.jpg" alt="Real Steel Mini Almirah lockable piggy bank boxes in purple and teal with mirrors and keys at Sumit Gift Centre" loading="lazy">
+            <span class="badge badge--accent almirah-showcase__tag">REAL IN-STORE PHOTO</span>
+          </button>
+          <div class="almirah-showcase__body">
+            <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;">
+              <span class="badge badge--green-solid">QUALITY SPOTLIGHT</span>
+              <span class="badge badge--surface">IN-STORE PICK</span>
+            </div>
+            <h3 class="section-heading" style="font-size:var(--text-headline-md);">Real Steel Mini Almirah Lockers</h3>
+            <p class="product-card__desc" style="max-width:52ch;">
+              Actual stock straight off our shelf in Nagri, Palampur — sturdy metal mini almirahs complete with glossy paint, built-in mirror, sturdy handle, and real key lock. Built to last as a gift kids actually treasure.
+            </p>
+            <div class="almirah-showcase__chips">
+              <span class="hero__chip"><span class="material-symbols-outlined" aria-hidden="true">verified</span> Heavy Steel Body</span>
+              <span class="hero__chip"><span class="material-symbols-outlined" aria-hidden="true">key</span> Real Lock &amp; Keys</span>
+              <span class="hero__chip"><span class="material-symbols-outlined" aria-hidden="true">palette</span> Purple &amp; Teal Colors</span>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:12px;padding-top:4px;">
+              <a href="#about" class="chunky-btn chunky-btn--primary magnetic">
+                <span>See All 15 Shop Photos</span>
+                <span class="material-symbols-outlined" aria-hidden="true">photo_library</span>
+              </a>
+              <a href="tel:+918894998292" class="chunky-btn chunky-btn--secondary magnetic">
+                <span class="material-symbols-outlined" aria-hidden="true">call</span>
+                <span>Ask Price · 88949 98292</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MARQUEE 5: Physical Shop -->
+    <div class="marquee marquee--yellow" aria-hidden="true">
+      <div class="marquee__track">
+        <div class="marquee__group">
+          <span>SUMIT GIFT CENTRE</span><span class="marquee__dot"></span>
+          <span>NAGRI, PALAMPUR</span><span class="marquee__dot"></span>
+          <span>CALL 88949 98292</span><span class="marquee__dot"></span>
+          <span>CUPS · MUGS · T-SHIRTS · PHONE COVERS</span><span class="marquee__dot"></span>
+          <span>PRINTOUT · PHOTOSTAT · PASSPORT PHOTOS</span><span class="marquee__dot"></span>
+        </div>
+        <div class="marquee__group">
+          <span>SUMIT GIFT CENTRE</span><span class="marquee__dot"></span>
+          <span>NAGRI, PALAMPUR</span><span class="marquee__dot"></span>
+          <span>CALL 88949 98292</span><span class="marquee__dot"></span>
+          <span>CUPS · MUGS · T-SHIRTS · PHONE COVERS</span><span class="marquee__dot"></span>
+          <span>PRINTOUT · PHOTOSTAT · PASSPORT PHOTOS</span><span class="marquee__dot"></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ABOUT US & PHYSICAL SHOP SECTION (Mr. Sumit + All 15 Real Shop Photos) -->
+    <section id="about" class="about-shop bg-grid" aria-labelledby="about-heading">
+      <div class="container">
+        <div class="section-head-row" style="margin-bottom:28px;">
+          <div>
+            <span class="badge badge--accent" style="margin-bottom:8px;">ABOUT US // PHYSICAL SHOP</span>
+            <h2 id="about-heading" class="section-heading">Visit Sumit Gift Centre &amp; Meet Mr. Sumit</h2>
+          </div>
+          <p class="section-sub">
+            Our real neighborhood shop in Nagri, Palampur — stocked floor-to-ceiling with gifts, toys, frames, idols, and same-day custom prints.
+          </p>
+        </div>
+
+        <!-- Owner Intro + Story & Store Details -->
+        <div class="about-intro">
+          <!-- Owner Portrait Card (Ready for Mr. Sumit's photo) -->
+          <div class="chunky-frame owner-card">
+            <div class="owner-card__top">
+              <span>SHOP OWNER</span>
+              <span class="badge badge--green-solid">NAGRI</span>
+            </div>
+            <!-- Mr. Sumit's Owner Portrait -->
+            <div class="owner-card__frame owner-card__frame--photo">
+              <img
+                src="assets/shop/owner-sumit.jpg"
+                alt="Mr. Sumit, Founder and Owner of Sumit Gift Centre"
+                class="owner-card__photo"
+                loading="lazy"
+              >
+            </div>
+            <div class="owner-card__footer">
+              <h3 class="owner-card__name">Mr. Sumit</h3>
+              <p class="owner-card__role">Founder &amp; Owner · Sumit Gift Centre</p>
+            </div>
+          </div>
+
+          <!-- Warm Story About Mr. Sumit & Real Store Details -->
+          <div class="chunky-frame about-story">
+            <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+              <span class="badge badge--blue">GOOD VIBES &amp; HONEST ADVICE</span>
+              <span class="badge badge--surface">EST. NAGRI, PALAMPUR</span>
+            </div>
+            <h3 class="about-story__title">A Really Good Guy Behind Every Gift</h3>
+            <p class="about-story__text">
+              Walk into <strong>Sumit Gift Centre</strong> and you will almost always be greeted with a warm smile by <strong>Mr. Sumit</strong> himself. Known around Nagri as a genuinely kind, polite, and dependable guy, he takes the time to listen—whether you are hunting for a birthday toy, a wedding frame, a special idol, a cricket bat, or a last-minute custom printed mug.
+            </p>
+            <p class="about-story__text">
+              No pushy sales talk, fair honest pricing, and careful packing on every single item. From quick passport-size photos and photostats to festive garlands and handpicked gifts, Mr. Sumit runs the shop like a true neighborhood favorite where customers keep coming back as friends.
+            </p>
+
+            <div class="shop-info-grid">
+              <div class="shop-info-box">
+                <span class="material-symbols-outlined" aria-hidden="true">location_on</span>
+                <div>
+                  <p class="spec-box__label">LOCATION</p>
+                  <p class="spec-box__val">Nagri, Palampur</p>
+                </div>
+              </div>
+              <a href="tel:+918894998292" class="shop-info-box shop-info-box--link">
+                <span class="material-symbols-outlined" aria-hidden="true">call</span>
+                <div>
+                  <p class="spec-box__label">CALL SHOP</p>
+                  <p class="spec-box__val tabular-nums">+91 88949 98292</p>
+                </div>
+              </a>
+              <div class="shop-info-box">
+                <span class="material-symbols-outlined" aria-hidden="true">schedule</span>
+                <div>
+                  <p class="spec-box__label">OPEN DAILY</p>
+                  <p class="spec-box__val">10 AM – 9 PM</p>
+                </div>
+              </div>
+              <div class="shop-info-box">
+                <span class="material-symbols-outlined" aria-hidden="true">print</span>
+                <div>
+                  <p class="spec-box__label">ALSO IN-STORE</p>
+                  <p class="spec-box__val">Phone Covers, Printout &amp; Photos</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 15-Photo Physical Shop Gallery -->
+        <div class="gallery-header">
+          <div>
+            <span class="section-kicker">REAL SHOP GALLERY</span>
+            <h3 class="section-heading" style="font-size:var(--text-headline-md);">Inside Our Shop — All 15 Photos</h3>
+            <p class="stock-label" id="gallery-showing-count" style="margin:6px 0 0;">Showing 15 of 15 photos</p>
+          </div>
+          <div class="gallery-filters" role="group" aria-label="Filter shop photos">
+            <button type="button" class="chunky-btn chunky-btn--sm gallery-filter" data-filter="all" aria-pressed="true">All (15)</button>
+            <button type="button" class="chunky-btn chunky-btn--sm gallery-filter" data-filter="shopfront" aria-pressed="false">Shopfront (2)</button>
+            <button type="button" class="chunky-btn chunky-btn--sm gallery-filter" data-filter="shelves" aria-pressed="false">Shelves &amp; Frames (4)</button>
+            <button type="button" class="chunky-btn chunky-btn--sm gallery-filter" data-filter="gifts" aria-pressed="false">Gifts &amp; Idols (5)</button>
+            <button type="button" class="chunky-btn chunky-btn--sm gallery-filter" data-filter="toys" aria-pressed="false">Toys &amp; Mugs (4)</button>
+          </div>
+        </div>
+
+        <div class="shop-gallery-grid" id="shop-gallery-grid" aria-live="polite"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER + OVERSIZED KINETIC WORDMARK -->
+  <footer class="site-footer">
+    <div class="container footer-top">
+      <div>
+        <div class="footer-brand">Sumit Gifts</div>
+        <p class="footer-address">Sumit Gift Centre · Nagri, Palampur · Ph: 88949 98292</p>
+      </div>
+      <div class="footer-links">
+        <a href="#toys">Toys</a>
+        <a href="#essentials">Essentials</a>
+        <a href="#sports">Sports &amp; Gaming</a>
+        <a href="#printing">Custom Printing</a>
+        <a href="#about">About Us</a>
+      </div>
+    </div>
+
+    <div class="footer-wordmark-wrap">
+      <div class="footer-wordmark" id="footer-wordmark" aria-hidden="true">SUMIT GIFTS</div>
+    </div>
+
+    <div class="container footer-bottom">
+      <span>Open Daily 10 AM – 9 PM</span>
+      <span>Same-Day Tees, Mugs &amp; Photo Printing</span>
+    </div>
+  </footer>
+
+  <!-- Shopping Bag Drawer -->
+  <div class="drawer-backdrop" id="drawer-backdrop" aria-hidden="true"></div>
+  <aside class="cart-drawer" id="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="cart-drawer-title" aria-hidden="true">
+    <div class="cart-drawer__head">
+      <div>
+        <h2 id="cart-drawer-title" class="cart-drawer__title">Your Bag</h2>
+        <span class="stock-label" id="cart-drawer-count" style="color:var(--color-ink);">2 Items</span>
+      </div>
+      <button type="button" id="cart-close" aria-label="Close shopping bag" class="chunky-btn chunky-btn--sm chunky-btn--secondary">
+        <span class="material-symbols-outlined" aria-hidden="true">close</span>
+      </button>
+    </div>
+    <div class="cart-drawer__body" id="cart-items-list"></div>
+    <div class="cart-drawer__foot">
+      <div class="cart-summary-row">
+        <span>Subtotal</span>
+        <span id="cart-subtotal" class="tabular-nums">₹0</span>
+      </div>
+      <p class="cart-summary-note">Free gift wrapping available at the counter. Local pickup &amp; same-day print ready.</p>
+      <div class="cart-foot-actions">
+        <button type="button" id="cart-checkout-btn" class="chunky-btn chunky-btn--primary">
+          <span>Checkout (COD)</span>
+          <span class="material-symbols-outlined" aria-hidden="true">check_circle</span>
+        </button>
+        <button type="button" id="cart-clear-btn" class="chunky-btn chunky-btn--secondary" aria-label="Clear shopping bag">
+          Clear
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Cash on Delivery Checkout Modal -->
+  <div class="catalog-modal" id="checkout-modal" role="dialog" aria-modal="true" aria-labelledby="checkout-modal-title" aria-hidden="true">
+    <div class="catalog-modal__panel" style="max-width:520px;">
+      <div class="catalog-modal__head">
+        <h2 id="checkout-modal-title" style="margin:0;font-family:var(--font-display);font-size:1.3rem;">Cash on Delivery Checkout</h2>
+        <button type="button" id="checkout-close" aria-label="Close checkout" class="chunky-btn chunky-btn--sm chunky-btn--accent">
+          <span class="material-symbols-outlined" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <div class="catalog-modal__body" style="grid-template-columns:1fr;">
+        <div id="checkout-alert" class="auth-alert" role="alert"></div>
+        <form id="checkout-form" class="checkout-modal-body" novalidate>
+          <div class="checkout-summary-box">
+            <span>Estimated Bag Total (Verified on Server)</span>
+            <span id="checkout-total-preview" class="tabular-nums">₹0</span>
+          </div>
+          <div class="field-group">
+            <label for="checkout-name" class="field-label">Full Name</label>
+            <input id="checkout-name" type="text" class="chunky-input" placeholder="Your full name" required>
+          </div>
+          <div class="field-group">
+            <label for="checkout-phone" class="field-label">Phone Number</label>
+            <input id="checkout-phone" type="tel" class="chunky-input" placeholder="+91 98XXXXXXXX" required>
+          </div>
+          <div class="field-group">
+            <label for="checkout-address" class="field-label">Delivery Address (Nagri / Palampur)</label>
+            <textarea id="checkout-address" rows="3" class="chunky-input" placeholder="House/Shop no., Street, Landmark" required></textarea>
+          </div>
+          <div class="field-group">
+            <label for="checkout-notes" class="field-label">Gift Wrap / Order Notes (Optional)</label>
+            <input id="checkout-notes" type="text" class="chunky-input" placeholder="e.g. Free gift wrap, call before delivery">
+          </div>
+          <button id="checkout-submit-btn" type="submit" class="chunky-btn chunky-btn--lg chunky-btn--green" style="width:100%;">
+            <span>Place COD Order</span>
+            <span class="material-symbols-outlined" aria-hidden="true">local_shipping</span>
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick Catalog Modal (for "View All 32 Items") -->
+  <div class="catalog-modal" id="catalog-modal" role="dialog" aria-modal="true" aria-labelledby="catalog-modal-title" aria-hidden="true">
+    <div class="catalog-modal__panel">
+      <div class="catalog-modal__head">
+        <h2 id="catalog-modal-title" style="margin:0;font-family:var(--font-display);font-size:1.3rem;">All Featured Items</h2>
+        <button type="button" id="catalog-close" aria-label="Close catalog" class="chunky-btn chunky-btn--sm chunky-btn--accent">
+          <span class="material-symbols-outlined" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <div class="catalog-modal__body" id="catalog-modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Shop Photo Lightbox Modal -->
+  <div class="shop-lightbox" id="shop-lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-title" aria-hidden="true">
+    <div class="shop-lightbox__panel">
+      <div class="shop-lightbox__head">
+        <div>
+          <span class="badge badge--accent" id="lightbox-cat">Shop Photo</span>
+          <h2 id="lightbox-title" class="shop-lightbox__title">Shop Photo</h2>
+        </div>
+        <div style="display:flex;align-items:center;gap:10px;">
+          <span class="stock-label tabular-nums" id="lightbox-counter" style="color:var(--color-surface);">01 · 1 / 15</span>
+          <button type="button" id="lightbox-close" aria-label="Close photo viewer" class="chunky-btn chunky-btn--sm chunky-btn--secondary">
+            <span class="material-symbols-outlined" aria-hidden="true">close</span>
+          </button>
+        </div>
+      </div>
+      <div class="shop-lightbox__stage">
+        <button type="button" id="lightbox-prev" aria-label="Previous photo" class="chunky-btn chunky-btn--sm chunky-btn--accent shop-lightbox__nav shop-lightbox__nav--prev">
+          <span class="material-symbols-outlined" aria-hidden="true">chevron_left</span>
+        </button>
+        <img id="lightbox-img" src="assets/shop/03-shop-exterior.jpg" alt="Sumit Gift Centre photo">
+        <button type="button" id="lightbox-next" aria-label="Next photo" class="chunky-btn chunky-btn--sm chunky-btn--accent shop-lightbox__nav shop-lightbox__nav--next">
+          <span class="material-symbols-outlined" aria-hidden="true">chevron_right</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <span class="material-symbols-outlined" aria-hidden="true">check_circle</span>
+    <span id="toast-msg">Added to bag</span>
+  </div>
+
+  <!-- CDN Libraries (UMD builds so both localhost & file:// work cleanly, with safe fallbacks) -->
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/MotionPathPlugin.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js" defer></script>
+
+  <!-- Application Modules -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+  <script src="js/supabase-config.js" defer></script>
+  <script src="js/data.js" defer></script>
+  <script src="js/cart.js" defer></script>
+  <script src="js/storefront-sync.js" defer></script>
+  <script src="js/hero-3d.js" defer></script>
+  <script src="js/print-studio.js" defer></script>
+  <script src="js/shop-gallery.js" defer></script>
+  <script src="js/animations.js" defer></script>
+  <script src="js/main.js" defer></script>
+  <script src="tap-effect.js" defer></script>
+</body>
+</html>

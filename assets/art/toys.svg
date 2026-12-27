@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 320" role="img" aria-label="Wooden blocks, retro wind-up robot, and die-cast racing car">
+  <defs>
+    <pattern id="dots-toys" width="16" height="16" patternUnits="userSpaceOnUse">
+      <circle cx="4" cy="4" r="2" fill="#111111" opacity="0.1"/>
+    </pattern>
+  </defs>
+  <rect width="480" height="320" fill="#FFE135"/>
+  <rect width="480" height="320" fill="url(#dots-toys)"/>
+  <rect x="0" y="238" width="480" height="82" fill="#FFFFFF" stroke="#111111" stroke-width="5"/>
+
+  <!-- Wooden Building Blocks -->
+  <g transform="translate(36,120)">
+    <rect x="8" y="8" width="72" height="72" rx="4" fill="#111111"/>
+    <rect x="0" y="0" width="72" height="72" rx="4" fill="#1E40AF" stroke="#111111" stroke-width="5"/>
+    <text x="36" y="48" font-family="Georgia, serif" font-size="38" font-weight="900" text-anchor="middle" fill="#FFFFFF">A</text>
+
+    <rect x="76" y="48" width="66" height="66" rx="4" fill="#111111"/>
+    <rect x="68" y="40" width="66" height="66" rx="4" fill="#15803D" stroke="#111111" stroke-width="5"/>
+    <text x="101" y="85" font-family="Georgia, serif" font-size="34" font-weight="900" text-anchor="middle" fill="#FFE135">B</text>
+
+    <rect x="18" y="76" width="64" height="64" rx="4" fill="#111111"/>
+    <rect x="10" y="68" width="64" height="64" rx="4" fill="#A83E1B" stroke="#111111" stroke-width="5"/>
+    <polygon points="42,84 58,116 26,116" fill="#FFE135" stroke="#111111" stroke-width="3"/>
+  </g>
+
+  <!-- Retro Wind-Up Robot -->
+  <g transform="translate(206,36)">
+    <!-- Antenna -->
+    <line x1="60" y1="0" x2="60" y2="28" stroke="#111111" stroke-width="5"/>
+    <circle cx="60" cy="6" r="10" fill="#A83E1B" stroke="#111111" stroke-width="4"/>
+    <!-- Legs -->
+    <rect x="26" y="176" width="22" height="44" rx="4" fill="#111111"/>
+    <rect x="20" y="170" width="22" height="44" rx="4" fill="#E7E5DF" stroke="#111111" stroke-width="4"/>
+    <rect x="76" y="176" width="22" height="44" rx="4" fill="#111111"/>
+    <rect x="70" y="170" width="22" height="44" rx="4" fill="#E7E5DF" stroke="#111111" stroke-width="4"/>
+    <!-- Arms -->
+    <rect x="-12" y="102" width="28" height="18" rx="6" fill="#E7E5DF" stroke="#111111" stroke-width="4"/>
+    <rect x="104" y="102" width="28" height="18" rx="6" fill="#E7E5DF" stroke="#111111" stroke-width="4"/>
+    <!-- Wind-up key -->
+    <circle cx="144" cy="111" r="14" fill="none" stroke="#111111" stroke-width="5"/>
+    <rect x="128" y="107" width="12" height="8" fill="#111111"/>
+    <!-- Head -->
+    <rect x="26" y="34" width="80" height="52" rx="8" fill="#111111"/>
+    <rect x="18" y="26" width="80" height="52" rx="8" fill="#FFFFFF" stroke="#111111" stroke-width="5"/>
+    <circle cx="42" cy="48" r="9" fill="#1E40AF" stroke="#111111" stroke-width="3"/>
+    <circle cx="74" cy="48" r="9" fill="#1E40AF" stroke="#111111" stroke-width="3"/>
+    <rect x="38" y="64" width="40" height="6" rx="2" fill="#111111"/>
+    <!-- Body -->
+    <rect x="16" y="92" width="100" height="88" rx="8" fill="#111111"/>
+    <rect x="8" y="84" width="100" height="88" rx="8" fill="#1E40AF" stroke="#111111" stroke-width="5"/>
+    <rect x="26" y="104" width="64" height="44" rx="4" fill="#FFE135" stroke="#111111" stroke-width="4"/>
+    <circle cx="42" cy="126" r="7" fill="#A83E1B" stroke="#111111" stroke-width="3"/>
+    <circle cx="62" cy="126" r="7" fill="#15803D" stroke="#111111" stroke-width="3"/>
+    <rect x="76" y="114" width="6" height="24" rx="2" fill="#111111"/>
+  </g>
+
+  <!-- Die-Cast Toy Car -->
+  <g transform="translate(332,202)">
+    <path d="M12 42 L26 16 Q32 6, 46 6 H84 Q96 6, 104 20 L118 42 H126 Q134 42, 134 52 V64 H4 V50 Q4 42, 12 42 Z" transform="translate(6,6)" fill="#111111"/>
+    <path d="M12 42 L26 16 Q32 6, 46 6 H84 Q96 6, 104 20 L118 42 H126 Q134 42, 134 52 V64 H4 V50 Q4 42, 12 42 Z" fill="#A83E1B" stroke="#111111" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M32 38 L42 18 H84 L96 38 Z" fill="#DBEAFE" stroke="#111111" stroke-width="4"/>
+    <circle cx="34" cy="64" r="16" fill="#111111"/>
+    <circle cx="34" cy="64" r="7" fill="#FFE135"/>
+    <circle cx="104" cy="64" r="16" fill="#111111"/>
+    <circle cx="104" cy="64" r="7" fill="#FFE135"/>
+  </g>
+
+  <!-- Playful Sparkles -->
+  <polygon points="74,46 82,66 102,74 82,82 74,102 66,82 46,74 66,66" fill="#FFFFFF" stroke="#111111" stroke-width="4"/>
+  <circle cx="422" cy="70" r="18" fill="#15803D" stroke="#111111" stroke-width="4"/>
+  <rect x="378" y="128" width="22" height="22" transform="rotate(24 389 139)" fill="#1E40AF" stroke="#111111" stroke-width="4"/>
+</svg>
