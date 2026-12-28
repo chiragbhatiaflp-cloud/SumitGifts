@@ -408,8 +408,16 @@
     var modal = document.getElementById('checkout-modal');
     var preview = document.getElementById('checkout-total-preview');
     var alertEl = document.getElementById('checkout-alert');
+    var settings = global.SUMIT_SHOP_SETTINGS || {};
+    var delivery = Number(settings.delivery_charge || 0);
+    if (settings.is_shop_open === false) {
+      showToast('Shop is currently closed for online orders.');
+      return;
+    }
     if (alertEl) { alertEl.className = 'auth-alert'; alertEl.textContent = ''; }
-    if (preview) preview.textContent = DATA.formatINR(subtotal());
+    if (preview) {
+      preview.textContent = DATA.formatINR(subtotal() + delivery) + (delivery > 0 ? ' (incl. ' + DATA.formatINR(delivery) + ' delivery)' : '');
+    }
 
     var SB = global.SUMIT_SUPABASE;
     if (SB && SB.isConfigured) {

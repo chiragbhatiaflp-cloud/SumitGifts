@@ -16,12 +16,72 @@
 <body>
   <div id="admin-backdrop" class="admin-backdrop"></div>
 
-  <!-- Auth Gate Overlay (shown while verifying admin role) -->
+  <!-- Built-in /admin Auth Gate (Login + Password Reset, NO public sign-up) -->
   <div id="admin-gate" style="min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;" class="bg-grid">
-    <div class="auth-card" style="max-width:440px;width:100%;text-align:center;">
-      <h1 class="auth-card__title">Admin Portal</h1>
-      <p id="admin-gate-msg" class="auth-card__sub">Verifying administrator access...</p>
-      <a id="admin-gate-link" href="../admin-login.html" class="chunky-btn chunky-btn--primary" hidden>Go to Admin Login</a>
+    <div class="auth-card" style="max-width:460px;width:100%;">
+      <div class="auth-card__head">
+        <span class="badge badge--blue" style="width:fit-content;">SHOP OWNER // ADMIN PORTAL</span>
+        <h1 id="gate-title" class="auth-card__title">Admin Portal</h1>
+        <p id="admin-gate-msg" class="auth-card__sub">Checking session...</p>
+      </div>
+
+      <div id="gate-alert" class="auth-alert" role="alert"></div>
+
+      <!-- Access Denied View (for logged-in customers) -->
+      <div id="gate-denied" hidden style="display:flex;flex-direction:column;gap:12px;">
+        <div class="auth-alert is-visible auth-alert--error">
+          Access denied. Only the shop administrator (chiragbhatiaflp@gmail.com) can open /admin.
+        </div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;">
+          <a href="../index.html" class="chunky-btn chunky-btn--secondary" style="flex:1;justify-content:center;">Return to Shop</a>
+          <button type="button" id="gate-logout-btn" class="chunky-btn chunky-btn--ink" style="flex:1;justify-content:center;">Logout</button>
+        </div>
+      </div>
+
+      <!-- Admin Login Form -->
+      <form id="gate-login-form" class="auth-form" hidden novalidate>
+        <div class="admin-login-banner">
+          <span class="material-symbols-outlined" aria-hidden="true" style="font-size:20px;">verified_user</span>
+          <span>Restricted to <strong>chiragbhatiaflp@gmail.com</strong></span>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="gate-email">Admin Email</label>
+          <input id="gate-email" type="email" class="chunky-input" value="chiragbhatiaflp@gmail.com" autocomplete="email" required>
+        </div>
+        <div class="field-group">
+          <label class="field-label" for="gate-password">Password</label>
+          <input id="gate-password" type="password" class="chunky-input" placeholder="Enter admin password" autocomplete="current-password" required>
+        </div>
+        <button id="gate-login-btn" type="submit" class="chunky-btn chunky-btn--lg chunky-btn--primary" style="width:100%;">
+          Sign In to Admin Portal
+        </button>
+        <div class="auth-links">
+          <button type="button" id="gate-show-reset" class="otp-resend-btn">Forgot password?</button>
+          <a href="../index.html">Back to Storefront</a>
+        </div>
+      </form>
+
+      <!-- Admin Password Reset (6-Digit Email OTP) -->
+      <div id="gate-reset-wrap" hidden class="auth-form">
+        <form id="gate-reset-req-form" class="auth-form" novalidate>
+          <p style="margin:0;font-size:0.9rem;">Send a 6-digit password reset OTP to <strong>chiragbhatiaflp@gmail.com</strong>.</p>
+          <button id="gate-send-otp-btn" type="submit" class="chunky-btn chunky-btn--primary" style="width:100%;">Send 6-Digit Reset OTP</button>
+        </form>
+        <form id="gate-reset-verify-form" class="auth-form" hidden novalidate>
+          <div class="field-group">
+            <label class="field-label" for="gate-reset-otp">6-Digit OTP</label>
+            <input id="gate-reset-otp" type="text" inputmode="numeric" maxlength="6" class="chunky-input chunky-input--otp" placeholder="000000" required>
+          </div>
+          <div class="field-group">
+            <label class="field-label" for="gate-reset-newpass">New Password (min 6 chars)</label>
+            <input id="gate-reset-newpass" type="password" class="chunky-input" placeholder="New password" required>
+          </div>
+          <button id="gate-reset-save-btn" type="submit" class="chunky-btn chunky-btn--green" style="width:100%;">Verify OTP &amp; Update Password</button>
+        </form>
+        <div class="auth-links">
+          <button type="button" id="gate-back-login" class="otp-resend-btn">Back to Admin Login</button>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -46,6 +106,10 @@
             <span class="material-symbols-outlined" aria-hidden="true">inventory_2</span>
             <span>Products</span>
           </button>
+          <button type="button" class="admin-nav__btn" data-tab="sections">
+            <span class="material-symbols-outlined" aria-hidden="true">view_module</span>
+            <span>Sections</span>
+          </button>
           <button type="button" class="admin-nav__btn" data-tab="orders">
             <span class="material-symbols-outlined" aria-hidden="true">receipt_long</span>
             <span>Orders</span>
@@ -53,6 +117,10 @@
           <button type="button" class="admin-nav__btn" data-tab="customers">
             <span class="material-symbols-outlined" aria-hidden="true">group</span>
             <span>Customers</span>
+          </button>
+          <button type="button" class="admin-nav__btn" data-tab="content">
+            <span class="material-symbols-outlined" aria-hidden="true">palette</span>
+            <span>Website Content</span>
           </button>
           <button type="button" class="admin-nav__btn" data-tab="settings">
             <span class="material-symbols-outlined" aria-hidden="true">settings</span>
@@ -65,7 +133,7 @@
         <span id="admin-email-badge" class="stock-label" style="word-break:break-all;"></span>
         <a href="../index.html" class="chunky-btn chunky-btn--sm chunky-btn--secondary" style="justify-content:center;">
           <span class="material-symbols-outlined" aria-hidden="true">storefront</span>
-          <span>View Storefront</span>
+          <span>Live Website</span>
         </a>
         <button type="button" id="admin-logout-btn" class="chunky-btn chunky-btn--sm chunky-btn--ink" style="justify-content:center;">
           <span class="material-symbols-outlined" aria-hidden="true">logout</span>
@@ -82,10 +150,13 @@
           </button>
           <h1 id="admin-page-title" style="margin:0;font-family:var(--font-display);font-size:1.45rem;">Dashboard</h1>
         </div>
-        <button type="button" id="admin-refresh-btn" class="chunky-btn chunky-btn--sm chunky-btn--secondary">
-          <span class="material-symbols-outlined" aria-hidden="true">refresh</span>
-          <span>Refresh</span>
-        </button>
+        <div style="display:flex;align-items:center;gap:10px;">
+          <span id="admin-loading-pill" class="badge badge--accent" hidden>Loading...</span>
+          <button type="button" id="admin-refresh-btn" class="chunky-btn chunky-btn--sm chunky-btn--secondary">
+            <span class="material-symbols-outlined" aria-hidden="true">refresh</span>
+            <span>Refresh</span>
+          </button>
+        </div>
       </header>
 
       <main class="admin-content">
@@ -134,7 +205,7 @@
               <div>
                 <h2 style="margin:0;font-family:var(--font-display);font-size:1.2rem;">Products Catalog</h2>
                 <p style="margin:4px 0 0;font-size:0.86rem;color:var(--color-on-surface-variant);">
-                  Manage Toys, Essentials, and Sports. Custom Printing (mugs, tees, photos) is a 4th live section and needs no upload here.
+                  Add, edit, hide, or delete products. Mark items Featured to highlight them.
                 </p>
               </div>
               <button type="button" id="add-product-btn" class="chunky-btn chunky-btn--primary">
@@ -143,40 +214,46 @@
               </button>
             </div>
 
-            <div class="filter-pills" id="product-cat-filters">
-              <button type="button" class="filter-pill is-active" data-pcat="ALL">All</button>
-              <button type="button" class="filter-pill" data-pcat="Toys">Toys</button>
-              <button type="button" class="filter-pill" data-pcat="Essentials">Essentials</button>
-              <button type="button" class="filter-pill" data-pcat="Sports">Sports</button>
+            <div class="admin-toolbar">
+              <div class="filter-pills" id="product-cat-filters"></div>
+              <input id="product-search-input" type="search" class="chunky-input" style="max-width:280px;" placeholder="Search products...">
             </div>
 
             <div id="admin-products-grid" class="admin-products-grid"></div>
           </div>
+        </section>
 
-          <!-- 4th Section Info Card: Custom Printing -->
-          <div class="admin-panel" style="background:var(--color-primary-container);">
-            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+        <!-- 3. SECTIONS -->
+        <section id="tab-sections" class="admin-section" hidden>
+          <div class="admin-panel">
+            <div class="admin-panel__head">
               <div>
-                <span class="badge badge--blue">4TH SECTION // NO UPLOAD NEEDED</span>
-                <h3 style="margin:8px 0 4px;font-family:var(--font-display);">Custom Printing (Mugs, Tees &amp; Photos)</h3>
-                <p style="margin:0;font-size:0.9rem;">Your interactive Print Studio on the homepage handles custom mugs, tees, and photo prints directly.</p>
+                <h2 style="margin:0;font-family:var(--font-display);font-size:1.2rem;">Storefront Sections</h2>
+                <p style="margin:4px 0 0;font-size:0.86rem;color:var(--color-on-surface-variant);">
+                  Add, rename, reorder, or hide Toys, Essentials, Sports, Custom Printing, and new sections.
+                </p>
               </div>
-              <a href="../index.html#printing" class="chunky-btn chunky-btn--sm chunky-btn--secondary">Preview Print Studio</a>
+              <form id="add-section-form" style="display:flex;gap:8px;flex-wrap:wrap;">
+                <input id="new-section-name" type="text" class="chunky-input" style="width:210px;" placeholder="New section name..." required>
+                <button type="submit" class="chunky-btn chunky-btn--primary">Add Section</button>
+              </form>
             </div>
+            <div id="admin-sections-list" style="display:flex;flex-direction:column;gap:10px;"></div>
           </div>
         </section>
 
-        <!-- 3. ORDERS -->
+        <!-- 4. ORDERS -->
         <section id="tab-orders" class="admin-section" hidden>
           <div class="admin-panel">
             <div class="admin-panel__head">
-              <h2 style="margin:0;font-family:var(--font-display);font-size:1.2rem;">Orders Management</h2>
+              <h2 style="margin:0;font-family:var(--font-display);font-size:1.2rem;">Orders &amp; Print Designs</h2>
               <input id="order-search-input" type="search" class="chunky-input" style="max-width:300px;" placeholder="Search order #, name, phone...">
             </div>
 
             <div class="filter-pills" id="order-status-filters">
               <button type="button" class="filter-pill is-active" data-ostatus="ALL">All</button>
-              <button type="button" class="filter-pill" data-ostatus="New">New</button>
+              <button type="button" class="filter-pill" data-ostatus="Pending">Pending</button>
+              <button type="button" class="filter-pill" data-ostatus="Confirmed">Confirmed</button>
               <button type="button" class="filter-pill" data-ostatus="Packed">Packed</button>
               <button type="button" class="filter-pill" data-ostatus="Shipped">Shipped</button>
               <button type="button" class="filter-pill" data-ostatus="Delivered">Delivered</button>
@@ -187,7 +264,7 @@
           </div>
         </section>
 
-        <!-- 4. CUSTOMERS -->
+        <!-- 5. CUSTOMERS -->
         <section id="tab-customers" class="admin-section" hidden>
           <div class="admin-panel">
             <div class="admin-panel__head">
@@ -197,50 +274,133 @@
           </div>
         </section>
 
-        <!-- 5. SETTINGS -->
+        <!-- 6. WEBSITE CONTENT -->
+        <section id="tab-content" class="admin-section" hidden>
+          <div class="admin-panel">
+            <div class="admin-panel__head">
+              <h2 style="margin:0;font-family:var(--font-display);font-size:1.2rem;">Website Content &amp; Colours</h2>
+            </div>
+            <form id="content-form" class="admin-form-grid">
+              <div class="field-group">
+                <label class="field-label" for="wc-shop-name">Shop Name</label>
+                <input id="wc-shop-name" type="text" class="chunky-input" required>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="wc-tagline">Tagline</label>
+                <input id="wc-tagline" type="text" class="chunky-input">
+              </div>
+              <div class="field-group admin-form-full">
+                <label class="field-label" for="wc-logo-file">Shop Logo (Upload Image)</label>
+                <input id="wc-logo-file" type="file" accept="image/*" class="chunky-input">
+                <input id="wc-logo-url" type="hidden">
+                <div id="wc-logo-preview" class="photo-preview-row"></div>
+              </div>
+              <div class="field-group admin-form-full">
+                <label class="field-label" for="wc-banner-title">Homepage Banner Heading</label>
+                <input id="wc-banner-title" type="text" class="chunky-input" required>
+              </div>
+              <div class="field-group admin-form-full">
+                <label class="field-label" for="wc-banner-subtitle">Homepage Banner Subtitle</label>
+                <textarea id="wc-banner-subtitle" rows="2" class="chunky-input" required></textarea>
+              </div>
+              <div class="field-group admin-form-full">
+                <label class="field-label" for="wc-banner-file">Homepage Banner Image</label>
+                <input id="wc-banner-file" type="file" accept="image/*" class="chunky-input">
+                <input id="wc-banner-url" type="hidden">
+                <div id="wc-banner-preview" class="photo-preview-row"></div>
+              </div>
+              <div class="field-group admin-form-full">
+                <label class="field-label" for="wc-announcement">Top Announcement / Offer Bar</label>
+                <input id="wc-announcement" type="text" class="chunky-input" required>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="wc-head-dept">Departments Heading</label>
+                <input id="wc-head-dept" type="text" class="chunky-input">
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="wc-head-sports">Sports Heading</label>
+                <input id="wc-head-sports" type="text" class="chunky-input">
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="wc-head-toys">Toys Heading</label>
+                <input id="wc-head-toys" type="text" class="chunky-input">
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="wc-head-ess">Essentials Heading</label>
+                <input id="wc-head-ess" type="text" class="chunky-input">
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="wc-phone">Contact Phone</label>
+                <input id="wc-phone" type="text" class="chunky-input" required>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="wc-email">Contact Email</label>
+                <input id="wc-email" type="email" class="chunky-input">
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="wc-address">Shop Address</label>
+                <input id="wc-address" type="text" class="chunky-input" required>
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="wc-hours">Open Hours</label>
+                <input id="wc-hours" type="text" class="chunky-input" required>
+              </div>
+              <div class="field-group admin-form-full">
+                <label class="field-label" for="wc-footer">Footer Text</label>
+                <input id="wc-footer" type="text" class="chunky-input">
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="wc-color-accent">Accent Colour</label>
+                <input id="wc-color-accent" type="color" value="#ffe135" class="chunky-input" style="height:48px;padding:4px;">
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="wc-color-primary">Primary Colour</label>
+                <input id="wc-color-primary" type="color" value="#1e40af" class="chunky-input" style="height:48px;padding:4px;">
+              </div>
+              <div class="admin-form-full">
+                <button type="submit" id="content-save-btn" class="chunky-btn chunky-btn--lg chunky-btn--primary">Save Website Content</button>
+              </div>
+            </form>
+          </div>
+        </section>
+
+        <!-- 7. SETTINGS -->
         <section id="tab-settings" class="admin-section" hidden>
           <div class="admin-panel">
             <div class="admin-panel__head">
-              <h2 style="margin:0;font-family:var(--font-display);font-size:1.2rem;">Shop Details &amp; Homepage Banner</h2>
+              <h2 style="margin:0;font-family:var(--font-display);font-size:1.2rem;">Store Operations</h2>
             </div>
             <form id="settings-form" class="admin-form-grid">
-              <div class="field-group">
-                <label class="field-label" for="set-shop-name">Shop Name</label>
-                <input id="set-shop-name" type="text" class="chunky-input" required>
+              <div class="field-group admin-form-full" style="flex-direction:row;align-items:center;gap:12px;">
+                <input id="set-shop-open" type="checkbox" style="width:22px;height:22px;">
+                <label for="set-shop-open" class="field-label" style="margin:0;font-size:0.9rem;">Shop Open for Online Orders (Uncheck to temporarily close checkout)</label>
               </div>
               <div class="field-group">
-                <label class="field-label" for="set-phone">Phone</label>
-                <input id="set-phone" type="text" class="chunky-input" required>
+                <label class="field-label" for="set-delivery-charge">Delivery Charge (₹)</label>
+                <input id="set-delivery-charge" type="number" min="0" step="1" value="0" class="chunky-input" required>
               </div>
-              <div class="field-group admin-form-full">
-                <label class="field-label" for="set-address">Address</label>
-                <input id="set-address" type="text" class="chunky-input" required>
+              <div class="admin-form-full">
+                <button type="submit" id="settings-save-btn" class="chunky-btn chunky-btn--primary">Save Store Settings</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="admin-panel">
+            <div class="admin-panel__head">
+              <h2 style="margin:0;font-family:var(--font-display);font-size:1.2rem;">Change Admin Password</h2>
+            </div>
+            <form id="change-password-form" class="admin-form-grid">
+              <div class="field-group">
+                <label class="field-label" for="cp-new">New Password (min 6 characters)</label>
+                <input id="cp-new" type="password" class="chunky-input" required>
               </div>
               <div class="field-group">
-                <label class="field-label" for="set-announcement">Top Announcement Bar</label>
-                <input id="set-announcement" type="text" class="chunky-input" required>
-              </div>
-              <div class="field-group">
-                <label class="field-label" for="set-hours">Open Hours</label>
-                <input id="set-hours" type="text" class="chunky-input" required>
-              </div>
-              <div class="field-group admin-form-full">
-                <label class="field-label" for="set-banner-title">Homepage Banner Title</label>
-                <input id="set-banner-title" type="text" class="chunky-input" required>
-              </div>
-              <div class="field-group admin-form-full">
-                <label class="field-label" for="set-banner-subtitle">Homepage Banner Subtitle</label>
-                <textarea id="set-banner-subtitle" rows="2" class="chunky-input" required></textarea>
-              </div>
-              <div class="field-group admin-form-full">
-                <label class="field-label" for="set-banner-file">Homepage Banner Image (Optional Upload)</label>
-                <input id="set-banner-file" type="file" accept="image/*" class="chunky-input">
-                <input id="set-banner-url" type="hidden">
-                <div id="set-banner-preview" class="photo-preview-row"></div>
+                <label class="field-label" for="cp-confirm">Confirm New Password</label>
+                <input id="cp-confirm" type="password" class="chunky-input" required>
               </div>
               <div class="admin-form-full" style="display:flex;gap:12px;flex-wrap:wrap;">
-                <button type="submit" id="settings-save-btn" class="chunky-btn chunky-btn--primary">Save Settings</button>
-                <button type="button" id="settings-logout-btn" class="chunky-btn chunky-btn--secondary">Logout</button>
+                <button type="submit" id="cp-save-btn" class="chunky-btn chunky-btn--green">Update Password</button>
+                <button type="button" id="settings-logout-btn" class="chunky-btn chunky-btn--ink">Logout</button>
               </div>
             </form>
           </div>
@@ -266,12 +426,8 @@
             <input id="prod-name" type="text" class="chunky-input" required>
           </div>
           <div class="field-group">
-            <label class="field-label" for="prod-category">Category</label>
-            <select id="prod-category" class="chunky-input" required>
-              <option value="Toys">Toys</option>
-              <option value="Essentials">Essentials</option>
-              <option value="Sports">Sports</option>
-            </select>
+            <label class="field-label" for="prod-section">Section</label>
+            <select id="prod-section" class="chunky-input" required></select>
           </div>
           <div class="field-group">
             <label class="field-label" for="prod-price">Price (₹)</label>
@@ -298,9 +454,13 @@
             <input id="prod-photos" type="file" accept="image/*" multiple class="chunky-input">
             <div id="prod-photos-preview" class="photo-preview-row"></div>
           </div>
-          <div class="field-group admin-form-full" style="flex-direction:row;align-items:center;gap:10px;">
+          <div class="field-group" style="flex-direction:row;align-items:center;gap:10px;">
             <input id="prod-visible" type="checkbox" checked style="width:20px;height:20px;">
             <label for="prod-visible" class="field-label" style="margin:0;">Visible on Storefront</label>
+          </div>
+          <div class="field-group" style="flex-direction:row;align-items:center;gap:10px;">
+            <input id="prod-featured" type="checkbox" style="width:20px;height:20px;">
+            <label for="prod-featured" class="field-label" style="margin:0;">Featured Product</label>
           </div>
           <div class="admin-form-full">
             <button type="submit" id="prod-save-btn" class="chunky-btn chunky-btn--lg chunky-btn--primary" style="width:100%;">Save Product</button>

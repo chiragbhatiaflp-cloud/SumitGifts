@@ -136,7 +136,7 @@
   }
 
   /* ------------------------------------------------------------------------
-     2. Sync Shop Settings (Announcement, Banner, Hours, Phone)
+     2. Sync Shop Settings (Colours, Logo, Banner, Headings, Footer, Delivery)
      ------------------------------------------------------------------------ */
   async function syncShopSettings() {
     if (!SB || !SB.isConfigured || !SB.client) return;
@@ -144,14 +144,33 @@
       var res = await SB.client.from('shop_settings').select('*').eq('id', 1).single();
       if (res.error || !res.data) return;
       var s = res.data;
+      global.SUMIT_SHOP_SETTINGS = s;
 
+      // Apply live colours
+      if (s.accent_color) document.documentElement.style.setProperty('--color-accent', s.accent_color);
+      if (s.primary_color) document.documentElement.style.setProperty('--color-primary', s.primary_color);
+
+      // Brand name, tagline & logo
+      var brandName = document.querySelector('.brand__name');
+      if (brandName && s.shop_name) brandName.textContent = s.shop_name;
+      var brandTag = document.querySelector('.brand__tag');
+      if (brandTag && s.tagline) brandTag.textContent = s.tagline;
+      if (s.logo_url) {
+        var mark = document.querySelector('.brand__mark');
+        if (mark) {
+          mark.innerHTML = '<img src="' + escapeHtml(s.logo_url) + '" alt="' + escapeHtml(s.shop_name || 'Logo') + '" style="width:100%;height:100%;object-fit:cover;border-radius:inherit;">';
+        }
+      }
+
+      // Announcement bar
       var announceInner = document.querySelector('.announce-bar__inner');
       if (announceInner && s.announcement_text && s.open_hours) {
         announceInner.innerHTML =
-          '<span>' + escapeHtml(s.announcement_text) + '</span>' +
+          '<span>' + escapeHtml(s.announcement_text) + (s.is_shop_open === false ? ' · CURRENTLY CLOSED FOR ONLINE ORDERS' : '') + '</span>' +
           '<span>' + escapeHtml(s.open_hours) + '</span>';
       }
 
+      // Hero banner
       var heroTitle = document.getElementById('hero-heading');
       if (heroTitle && s.banner_title) heroTitle.textContent = s.banner_title;
 
@@ -162,8 +181,51 @@
         var fallbackImg = document.querySelector('.hero__fallback-img');
         if (fallbackImg) fallbackImg.src = s.banner_image_url;
       }
+
+      // Headings
+      var h = s.headings_json || {};
+      var deptHeading = document.getElementById('dept-heading');
+      if (deptHeading && h.departments) deptHeading.textContent = h.departments;
+      var sportsHeading = document.getElementById('sports-heading');
+      if (sportsHeading && h.sports) sportsHeading.textContent = h.sports;
+      var toysHeading = document.querySelector('#toys .section-heading');
+      if (toysHeading && h.toys) toysHeading.textContent = h.toys;
+      var essHeading = document.querySelector('#essentials .section-heading');
+      if (essHeading && h.essentials) essHeading.textContent = h.essentials;
+
+      // Footer & Contact
+      var footerBottom = document.querySelector('.footer-bottom span:first-child');
+      if (footerBottom && s.footer_text) footerBottom.textContent = s.footer_text;
+      if (s.phone) {
+        document.querySelectorAll('a[href^="tel:"]').forEach(function (a) {
+          a.href = 'tel:' + s.phone.replace(/\s+/g, '');
+        });
+      }
     } catch (e) {
       // Keep default HTML on failure
+    }
+  }
+
+  /* ------------------------------------------------------------------------
+     2b. Sync Sections Visibility & Titles
+     ------------------------------------------------------------------------ */
+  async function syncSections() {
+    if (!SB || !SB.isConfigured || !SB.client) return;
+    try {
+      var res = await SB.client.from('sections').select('*').order('sort_order', { ascending: true });
+      if (res.error || !Array.isArray(res.data)) return;
+      res.data.forEach(function (sec) {
+        var el = null;
+        if (sec.id === 'toys') el = document.getElementById('toys');
+        else if (sec.id === 'essentials') el = document.getElementById('essentials');
+        else if (sec.id === 'sports') el = document.getElementById('sports');
+        else if (sec.id === 'custom-printing') el = document.getElementById('printing');
+        if (el) {
+          el.style.display = sec.is_visible ? '' : 'none';
+        }
+      });
+    } catch (e) {
+      // ignore
     }
   }
 
@@ -206,7 +268,7 @@
 
       // Render Sports Grid
       var sportsGrid = document.querySelector('#sports .sports__grid');
-      var sportsItems = res.data.filter(function (p) { return p.category === 'Sports'; });
+      var sportsItems = res.data.filter(function (p) { return p.section_id === 'sports' || p.category === 'Sports'; });
       if (sportsGrid && sportsItems.length > 0) {
         sportsGrid.innerHTML = sportsItems.map(function (p) {
           var img = (Array.isArray(p.photos) && p.photos[0]) || 'assets/art/sports-cricket.svg';
@@ -220,7 +282,10 @@
               '</div>' +
               '<div style="display:flex;flex-direction:column;gap:8px;">' +
                 '<div class="product-card__top">' +
-                  '<span class="badge badge--green">' + escapeHtml(p.sub_badge || 'SPORTS') + '</span>' +
+                  '<div style="display:flex;gap:6px;flex-wrap:wrap;">' +
+                    '<span class="badge badge--green">' + escapeHtml(p.sub_badge || 'SPORTS') + '</span>' +
+                    (p.featured ? '<span class="badge badge--accent">FEATURED</span>' : '') +
+                  '</div>' +
                   '<span class="product-card__price tabular-nums">' +
                     (hasDisc ? '<s style="font-size:0.78rem;opacity:0.6;margin-right:4px;">' + formatINR(p.price) + '</s>' : '') +
                     formatINR(eff) +
@@ -242,7 +307,7 @@
 
       // Render Toys Mini-Items
       var toysList = document.querySelector('#toys .mini-items');
-      var toysItems = res.data.filter(function (p) { return p.category === 'Toys'; });
+      var toysItems = res.data.filter(function (p) { return p.section_id === 'toys' || p.category === 'Toys'; });
       if (toysList && toysItems.length > 0) {
         toysList.innerHTML = toysItems.map(function (p) {
           var eff = effectivePrice(p);
@@ -297,6 +362,7 @@
   document.addEventListener('DOMContentLoaded', function () {
     syncAuthHeader();
     syncShopSettings();
+    syncSections();
     syncProducts();
   });
 })(window);
