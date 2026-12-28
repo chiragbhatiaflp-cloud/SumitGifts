@@ -348,6 +348,11 @@
     var alertEl = document.getElementById('auth-alert');
 
     var targetEmail = '';
+    var params = new URLSearchParams(global.location.search);
+    var isAdminMode = params.get('mode') === 'admin';
+    if (isAdminMode && emailInput && !emailInput.value) {
+      emailInput.value = 'chiragbhatiaflp@gmail.com';
+    }
 
     async function sendRecoveryOtp() {
       var res = await SB.client.auth.resetPasswordForEmail(targetEmail);
@@ -377,7 +382,11 @@
         if (emailLabel) emailLabel.textContent = targetEmail;
         step1.hidden = true;
         step2.hidden = false;
-        showAlert(alertEl, 'info', 'A 6-digit password reset OTP was sent to ' + targetEmail + '.');
+        showAlert(
+          alertEl,
+          'info',
+          'Recovery OTP requested for ' + targetEmail + '. Check Inbox & Spam. (If it does not arrive, confirm the user exists in Supabase Auth -> Users and Custom SMTP + {{ .Token }} are saved in Reset Password template.)'
+        );
         startCooldown(resendBtn, 60);
         if (otpInput) otpInput.focus();
       } catch (err) {
@@ -452,7 +461,7 @@
         await SB.client.auth.signOut();
         showAlert(alertEl, 'success', 'Password updated! Redirecting to login...');
         setTimeout(function () {
-          global.location.href = 'login.html';
+          global.location.href = (isAdminMode || targetEmail === 'chiragbhatiaflp@gmail.com') ? 'admin-login.html' : 'login.html';
         }, 1100);
       } catch (err) {
         showAlert(alertEl, 'error', err.message || 'Failed to update password.');
