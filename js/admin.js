@@ -63,7 +63,7 @@
 
     var user = await SB.getUser();
     if (!user) {
-      global.location.href = '../login.html?next=admin/';
+      global.location.href = '../admin-login.html';
       return false;
     }
 
@@ -550,8 +550,8 @@
     });
 
     // Logout & Refresh
-    document.getElementById('admin-logout-btn').addEventListener('click', function () { SB.signOut('../login.html'); });
-    document.getElementById('settings-logout-btn').addEventListener('click', function () { SB.signOut('../login.html'); });
+    document.getElementById('admin-logout-btn').addEventListener('click', function () { SB.signOut('../admin-login.html'); });
+    document.getElementById('settings-logout-btn').addEventListener('click', function () { SB.signOut('../admin-login.html'); });
     document.getElementById('admin-refresh-btn').addEventListener('click', loadAllData);
 
     // Product Events

@@ -55,93 +55,77 @@
   }
 
   /* ------------------------------------------------------------------------
-     LOGIN PAGE (User Login & Admin Login)
+     USER LOGIN PAGE (login.html)
      ------------------------------------------------------------------------ */
   function initLogin() {
     var form = document.getElementById('login-form');
     if (!form) return;
 
-    var ADMIN_EMAIL = 'chiragbhatiaflp@gmail.com';
     var emailInput = document.getElementById('login-email');
     var passInput = document.getElementById('login-password');
     var submitBtn = document.getElementById('login-submit');
     var alertEl = document.getElementById('auth-alert');
-    var modeUserBtn = document.getElementById('mode-user-btn');
-    var modeAdminBtn = document.getElementById('mode-admin-btn');
-    var roleBadge = document.getElementById('login-role-badge');
-    var titleEl = document.getElementById('login-title');
-    var subtitleEl = document.getElementById('login-subtitle');
-    var adminBanner = document.getElementById('admin-login-banner');
-    var signupLink = document.getElementById('login-signup-link');
 
-    var loginMode = 'user'; // 'user' | 'admin'
+    if (SB && SB.isConfigured) {
+      SB.getUser().then(function (user) {
+        if (!user) return;
+        var params = new URLSearchParams(global.location.search);
+        global.location.href = params.get('next') || 'index.html';
+      });
+    }
 
-    function setMode(mode) {
-      loginMode = mode;
+    form.addEventListener('submit', async function (e) {
+      e.preventDefault();
       clearAlert(alertEl);
-      var isAdminMode = mode === 'admin';
+      if (!ensureConfigured(alertEl)) return;
 
-      if (modeUserBtn && modeAdminBtn) {
-        modeUserBtn.classList.toggle('is-active', !isAdminMode);
-        modeUserBtn.setAttribute('aria-selected', isAdminMode ? 'false' : 'true');
-        modeAdminBtn.classList.toggle('is-active', isAdminMode);
-        modeAdminBtn.setAttribute('aria-selected', isAdminMode ? 'true' : 'false');
+      var email = (emailInput.value || '').trim().toLowerCase();
+      var password = passInput.value || '';
+
+      if (!email || !password) {
+        showAlert(alertEl, 'error', 'Please enter both your email and password.');
+        return;
       }
 
-      if (adminBanner) adminBanner.hidden = !isAdminMode;
-      if (signupLink) signupLink.hidden = isAdminMode;
+      setBusy(submitBtn, true, 'Signing in...', 'Login as User');
+      try {
+        var res = await SB.client.auth.signInWithPassword({
+          email: email,
+          password: password
+        });
 
-      if (isAdminMode) {
-        if (roleBadge) {
-          roleBadge.className = 'badge badge--blue';
-          roleBadge.textContent = 'ADMIN PORTAL LOGIN';
+        if (res.error) {
+          showAlert(alertEl, 'error', res.error.message || 'Invalid email or password.');
+          setBusy(submitBtn, false, '', 'Login as User');
+          return;
         }
-        if (titleEl) titleEl.textContent = 'Admin Login';
-        if (subtitleEl) subtitleEl.textContent = 'Sign in as shop administrator (chiragbhatiaflp@gmail.com) to manage products, orders, and settings.';
-        if (emailInput) {
-          emailInput.placeholder = ADMIN_EMAIL;
-          if (!emailInput.value) emailInput.value = ADMIN_EMAIL;
-        }
-        if (submitBtn) submitBtn.textContent = 'Login as Admin';
-      } else {
-        if (roleBadge) {
-          roleBadge.className = 'badge badge--accent';
-          roleBadge.textContent = 'CUSTOMER LOGIN';
-        }
-        if (titleEl) titleEl.textContent = 'Login';
-        if (subtitleEl) subtitleEl.textContent = 'Sign in with your email and password to view your orders or shop.';
-        if (emailInput) {
-          emailInput.placeholder = 'you@gmail.com';
-          if (emailInput.value.trim().toLowerCase() === ADMIN_EMAIL) {
-            emailInput.value = '';
-          }
-        }
-        if (submitBtn) submitBtn.textContent = 'Login as User';
+
+        var params = new URLSearchParams(global.location.search);
+        global.location.href = params.get('next') || 'index.html';
+      } catch (err) {
+        showAlert(alertEl, 'error', err.message || 'Unable to sign in right now.');
+        setBusy(submitBtn, false, '', 'Login as User');
       }
-    }
+    });
+  }
 
-    if (modeUserBtn) modeUserBtn.addEventListener('click', function () { setMode('user'); });
-    if (modeAdminBtn) modeAdminBtn.addEventListener('click', function () { setMode('admin'); });
+  /* ------------------------------------------------------------------------
+     ADMIN LOGIN PAGE (admin-login.html -> redirects to admin/)
+     ------------------------------------------------------------------------ */
+  function initAdminLogin() {
+    var form = document.getElementById('admin-login-form');
+    if (!form) return;
 
-    var initParams = new URLSearchParams(global.location.search);
-    if ((initParams.get('next') || '').indexOf('admin') !== -1 || initParams.get('mode') === 'admin') {
-      setMode('admin');
-    } else {
-      setMode('user');
-    }
+    var ADMIN_EMAIL = 'chiragbhatiaflp@gmail.com';
+    var emailInput = document.getElementById('admin-email');
+    var passInput = document.getElementById('admin-password');
+    var submitBtn = document.getElementById('admin-login-submit');
+    var alertEl = document.getElementById('auth-alert');
 
-    // If already signed in, redirect appropriately
     if (SB && SB.isConfigured) {
       SB.getProfile().then(function (profile) {
-        if (!profile) return;
-        var params = new URLSearchParams(global.location.search);
-        var next = params.get('next');
-        if (next) {
-          global.location.href = next;
-        } else if (profile.role === 'admin') {
+        if (profile && profile.role === 'admin') {
           global.location.href = 'admin/';
-        } else {
-          global.location.href = 'index.html';
         }
       });
     }
@@ -153,19 +137,18 @@
 
       var email = (emailInput.value || '').trim().toLowerCase();
       var password = passInput.value || '';
-      var defaultLabel = loginMode === 'admin' ? 'Login as Admin' : 'Login as User';
 
       if (!email || !password) {
-        showAlert(alertEl, 'error', 'Please enter both your email and password.');
+        showAlert(alertEl, 'error', 'Please enter your admin email and password.');
         return;
       }
 
-      if (loginMode === 'admin' && email !== ADMIN_EMAIL) {
+      if (email !== ADMIN_EMAIL) {
         showAlert(alertEl, 'error', 'Only ' + ADMIN_EMAIL + ' is authorized for Admin Login.');
         return;
       }
 
-      setBusy(submitBtn, true, 'Signing in...', defaultLabel);
+      setBusy(submitBtn, true, 'Verifying admin...', 'Open Admin Portal');
       try {
         var res = await SB.client.auth.signInWithPassword({
           email: email,
@@ -173,35 +156,23 @@
         });
 
         if (res.error) {
-          showAlert(alertEl, 'error', res.error.message || 'Invalid email or password.');
-          setBusy(submitBtn, false, '', defaultLabel);
+          showAlert(alertEl, 'error', res.error.message || 'Invalid admin email or password.');
+          setBusy(submitBtn, false, '', 'Open Admin Portal');
           return;
         }
 
         var profile = await SB.getProfile();
-        if (loginMode === 'admin') {
-          if (!profile || profile.role !== 'admin') {
-            await SB.client.auth.signOut();
-            showAlert(alertEl, 'error', 'This account does not have admin access. Use Login as User instead.');
-            setBusy(submitBtn, false, '', defaultLabel);
-            return;
-          }
-          global.location.href = 'admin/';
+        if (!profile || profile.role !== 'admin') {
+          await SB.client.auth.signOut();
+          showAlert(alertEl, 'error', 'This account does not have admin role in Supabase.');
+          setBusy(submitBtn, false, '', 'Open Admin Portal');
           return;
         }
 
-        var params = new URLSearchParams(global.location.search);
-        var next = params.get('next');
-        if (next) {
-          global.location.href = next;
-        } else if (profile && profile.role === 'admin') {
-          global.location.href = 'admin/';
-        } else {
-          global.location.href = 'index.html';
-        }
+        global.location.href = 'admin/';
       } catch (err) {
         showAlert(alertEl, 'error', err.message || 'Unable to sign in right now.');
-        setBusy(submitBtn, false, '', defaultLabel);
+        setBusy(submitBtn, false, '', 'Open Admin Portal');
       }
     });
   }
@@ -513,6 +484,7 @@
 
   document.addEventListener('DOMContentLoaded', function () {
     initLogin();
+    initAdminLogin();
     initSignup();
     initForgotPassword();
   });

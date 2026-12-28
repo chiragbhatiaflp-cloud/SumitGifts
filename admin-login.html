@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Login — Sumit Gifts</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Azeret+Mono:wght@700&family=Overpass:wght@500;700;800&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/sections.css">
+  <link rel="stylesheet" href="css/auth.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a href="index.html" class="brand">
+        <span class="brand__mark" aria-hidden="true">S</span>
+        <span class="brand__text">
+          <span class="brand__name">Sumit Gifts</span>
+          <span class="brand__tag">ADMIN PORTAL</span>
+        </span>
+      </a>
+      <div class="header-actions">
+        <a href="login.html" class="chunky-btn chunky-btn--sm chunky-btn--secondary">
+          <span class="material-symbols-outlined" aria-hidden="true">person</span>
+          <span>User Login</span>
+        </a>
+        <a href="index.html" class="chunky-btn chunky-btn--sm chunky-btn--accent">
+          <span class="material-symbols-outlined" aria-hidden="true">storefront</span>
+          <span>Storefront</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="auth-page bg-dots">
+    <div class="auth-shell">
+      <div class="auth-card" style="border-color:var(--color-ink);box-shadow:8px 8px 0 0 var(--color-primary), 12px 12px 0 0 var(--color-ink);">
+        <div class="auth-card__head">
+          <span class="badge badge--blue" style="width:fit-content;">SHOP OWNER // ADMIN PORTAL</span>
+          <h1 class="auth-card__title">Admin Login</h1>
+          <p class="auth-card__sub">Sign in to open the Sumit Gifts Admin Portal (Products, Orders, Customers &amp; Settings).</p>
+        </div>
+
+        <div class="admin-login-banner">
+          <span class="material-symbols-outlined" aria-hidden="true" style="font-size:20px;">verified_user</span>
+          <span>Admin account: <strong>chiragbhatiaflp@gmail.com</strong></span>
+        </div>
+
+        <div id="auth-alert" class="auth-alert" role="alert"></div>
+
+        <form id="admin-login-form" class="auth-form" novalidate>
+          <div class="field-group">
+            <label for="admin-email" class="field-label">Admin Email</label>
+            <input id="admin-email" type="email" class="chunky-input" value="chiragbhatiaflp@gmail.com" autocomplete="email" required>
+          </div>
+
+          <div class="field-group">
+            <label for="admin-password" class="field-label">Admin Password</label>
+            <input id="admin-password" type="password" class="chunky-input" placeholder="Enter your admin password" autocomplete="current-password" required>
+          </div>
+
+          <button id="admin-login-submit" type="submit" class="chunky-btn chunky-btn--lg chunky-btn--primary" style="width:100%;">
+            <span>Open Admin Portal</span>
+            <span class="material-symbols-outlined" aria-hidden="true">admin_panel_settings</span>
+          </button>
+        </form>
+
+        <div class="auth-links">
+          <a href="forgot-password.html">Forgot admin password?</a>
+          <a href="login.html">Customer? User Login</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabase-config.js"></script>
+  <script src="js/auth-pages.js"></script>
+</body>
+</html>
