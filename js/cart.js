@@ -473,7 +473,8 @@
       return {
         product_id: i.id,
         quantity: i.qty,
-        custom_note: i.customNote || ''
+        custom_note: i.customNote || '',
+        design_url: i.designUrl || ''
       };
     });
 

@@ -221,6 +221,16 @@
 
             <div id="admin-products-grid" class="admin-products-grid"></div>
           </div>
+
+          <div class="admin-panel">
+            <div class="admin-panel__head">
+              <div>
+                <h2 style="margin:0;font-family:var(--font-display);font-size:1.2rem;">Customer Reviews Moderation</h2>
+                <p style="margin:4px 0 0;font-size:0.86rem;color:var(--color-on-surface-variant);">Hide abusive or spam reviews from public product pages.</p>
+              </div>
+            </div>
+            <div id="admin-reviews-list" style="display:flex;flex-direction:column;gap:10px;"></div>
+          </div>
         </section>
 
         <!-- 3. SECTIONS -->
@@ -450,7 +460,11 @@
             <textarea id="prod-desc" rows="2" class="chunky-input"></textarea>
           </div>
           <div class="field-group admin-form-full">
-            <label class="field-label" for="prod-photos">Photos (Upload to Supabase Storage)</label>
+            <label class="field-label" for="prod-specs">Specifications (one per line, e.g. Material: Kashmir Willow)</label>
+            <textarea id="prod-specs" rows="3" class="chunky-input" placeholder="Material: Kashmir Willow&#10;Weight: 1.1 kg"></textarea>
+          </div>
+          <div class="field-group admin-form-full">
+            <label class="field-label" for="prod-photos">Photos (Upload Multiple to Supabase Storage)</label>
             <input id="prod-photos" type="file" accept="image/*" multiple class="chunky-input">
             <div id="prod-photos-preview" class="photo-preview-row"></div>
           </div>

@@ -14,6 +14,7 @@
     sections: [],
     orders: [],
     customers: [],
+    reviews: [],
     settings: null,
     productFilter: 'ALL',
     productSearch: '',
@@ -243,12 +244,13 @@
   async function loadAllData() {
     setLoading(true);
     try {
-      var [pRes, sRes, oRes, cRes, setRes] = await Promise.all([
+      var [pRes, sRes, oRes, cRes, setRes, revRes] = await Promise.all([
         SB.client.from('products').select('*').order('created_at', { ascending: false }),
         SB.client.from('sections').select('*').order('sort_order', { ascending: true }),
         SB.client.from('orders').select('*, order_items(*)').order('created_at', { ascending: false }),
         SB.client.from('profiles').select('*').order('created_at', { ascending: false }),
-        SB.client.from('shop_settings').select('*').eq('id', 1).single()
+        SB.client.from('shop_settings').select('*').eq('id', 1).single(),
+        SB.client.from('product_reviews').select('*').order('created_at', { ascending: false })
       ]);
 
       if (pRes.error) showAlert('error', pRes.error.message);
@@ -259,10 +261,12 @@
       state.orders = oRes.data || [];
       state.customers = cRes.data || [];
       state.settings = setRes.data || null;
+      state.reviews = revRes.data || [];
 
       renderDashboard();
       renderProductFiltersAndSelect();
       renderProducts();
+      renderReviewsModeration();
       renderSections();
       renderOrders();
       renderCustomers();
@@ -414,18 +418,53 @@
     document.getElementById('prod-stock').value = product ? product.stock : 10;
     document.getElementById('prod-unit').value = product ? (product.unit_label || '') : '';
     document.getElementById('prod-desc').value = product ? (product.description || '') : '';
+    var specsArr = (product && Array.isArray(product.specs)) ? product.specs : [];
+    document.getElementById('prod-specs').value = specsArr.map(function (sp) { return sp.label + ': ' + sp.value; }).join('\n');
     document.getElementById('prod-visible').checked = product ? Boolean(product.is_visible) : true;
     document.getElementById('prod-featured').checked = product ? Boolean(product.featured) : false;
     document.getElementById('prod-photos').value = '';
 
     state.editingPhotos = (product && Array.isArray(product.photos)) ? product.photos.slice() : [];
-    document.getElementById('prod-photos-preview').innerHTML = state.editingPhotos.map(function (url) {
-      var src = (url.indexOf('http') === 0 || url.indexOf('../') === 0) ? url : '../' + url;
-      return '<img src="' + escapeHtml(src) + '" class="photo-preview-thumb" alt="Product">';
-    }).join('');
+    renderAdminPhotoPreviews();
 
     modal.classList.add('is-open');
     modal.setAttribute('aria-hidden', 'false');
+  }
+
+  function renderAdminPhotoPreviews() {
+    document.getElementById('prod-photos-preview').innerHTML = state.editingPhotos.map(function (url, idx) {
+      var src = (url.indexOf('http') === 0 || url.indexOf('../') === 0) ? url : '../' + url;
+      return (
+        '<div style="position:relative;display:inline-block;">' +
+          '<img src="' + escapeHtml(src) + '" class="photo-preview-thumb" alt="Product">' +
+          '<button type="button" data-rm-photo="' + idx + '" aria-label="Remove photo" style="position:absolute;top:-6px;right:-6px;width:22px;height:22px;border-radius:50%;border:2px solid #111;background:#ffe135;font-weight:800;cursor:pointer;line-height:1;">×</button>' +
+        '</div>'
+      );
+    }).join('');
+  }
+
+  function renderReviewsModeration() {
+    var wrap = document.getElementById('admin-reviews-list');
+    if (!wrap) return;
+    if (state.reviews.length === 0) {
+      wrap.innerHTML = '<p style="margin:0;color:var(--color-on-surface-variant);">No customer reviews yet.</p>';
+      return;
+    }
+    wrap.innerHTML = state.reviews.map(function (r) {
+      var prod = state.products.find(function (p) { return p.id === r.product_id; });
+      return (
+        '<div class="order-card__item" style="flex-wrap:wrap;align-items:center;">' +
+          '<div style="flex:1;min-width:220px;">' +
+            '<strong>' + escapeHtml(prod ? prod.name : r.product_id) + '</strong> · <span class="badge badge--accent">' + r.rating + ' ★</span> ' +
+            '<span class="badge ' + (r.is_hidden ? 'badge--terracotta' : 'badge--green-solid') + '">' + (r.is_hidden ? 'Hidden' : 'Visible') + '</span>' +
+            '<div style="font-size:0.86rem;margin-top:4px;"><strong>' + escapeHtml(r.reviewer_name) + ':</strong> ' + escapeHtml(r.comment) + '</div>' +
+          '</div>' +
+          '<button type="button" class="chunky-btn chunky-btn--sm ' + (r.is_hidden ? 'chunky-btn--green' : 'chunky-btn--ink') + '" data-mod-review="' + r.id + '">' +
+            (r.is_hidden ? 'Unhide' : 'Hide Review') +
+          '</button>' +
+        '</div>'
+      );
+    }).join('');
   }
 
   function closeProductModal() {
@@ -468,6 +507,13 @@
         photos = uploaded.concat(photos);
       }
 
+      var specsRaw = document.getElementById('prod-specs').value || '';
+      var specs = specsRaw.split(/\r?\n/).map(function (line) {
+        var idx = line.indexOf(':');
+        if (idx === -1) return null;
+        return { label: line.slice(0, idx).trim(), value: line.slice(idx + 1).trim() };
+      }).filter(function (x) { return x && x.label && x.value; });
+
       var payload = {
         id: id || (slugify(name) + '-' + Date.now().toString().slice(-4)),
         name: name,
@@ -479,6 +525,7 @@
         stock: Number(document.getElementById('prod-stock').value || 0),
         unit_label: document.getElementById('prod-unit').value.trim(),
         description: document.getElementById('prod-desc').value.trim(),
+        specs: specs,
         is_visible: document.getElementById('prod-visible').checked,
         featured: document.getElementById('prod-featured').checked,
         photos: photos,
@@ -721,6 +768,22 @@
     document.getElementById('add-product-btn').addEventListener('click', function () { openProductModal(null); });
     document.getElementById('product-modal-close').addEventListener('click', closeProductModal);
     document.getElementById('product-form').addEventListener('submit', handleProductSave);
+    document.getElementById('prod-photos-preview').addEventListener('click', function (e) {
+      var rm = e.target.getAttribute('data-rm-photo');
+      if (rm === null) return;
+      state.editingPhotos.splice(Number(rm), 1);
+      renderAdminPhotoPreviews();
+    });
+    document.getElementById('admin-reviews-list').addEventListener('click', async function (e) {
+      var btn = e.target.closest('[data-mod-review]');
+      if (!btn) return;
+      var rid = btn.getAttribute('data-mod-review');
+      var rev = state.reviews.find(function (r) { return r.id === rid; });
+      if (!rev) return;
+      var res = await SB.client.from('product_reviews').update({ is_hidden: !rev.is_hidden }).eq('id', rid);
+      if (res.error) showAlert('error', res.error.message);
+      else { showAlert('success', rev.is_hidden ? 'Review unhidden.' : 'Review hidden.'); await loadAllData(); }
+    });
     document.getElementById('product-search-input').addEventListener('input', function (e) {
       state.productSearch = e.target.value || '';
       renderProducts();

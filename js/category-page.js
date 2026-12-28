@@ -172,12 +172,13 @@
         var eff = effectivePrice(p);
         var hasDisc = Number(p.discount_percent) > 0;
         var outOfStock = Number(p.stock) <= 0;
+        var prodHref = rootPrefix + 'product/?id=' + encodeURIComponent(p.id);
 
         return (
           '<article class="chunky-frame product-card">' +
-            '<div class="product-card__art">' +
+            '<a href="' + prodHref + '" class="product-card__art" style="display:block;">' +
               '<img src="' + escapeHtml(img) + '" alt="' + escapeHtml(p.name) + '" width="400" height="220" loading="lazy" style="object-fit:cover;">' +
-            '</div>' +
+            '</a>' +
             '<div style="display:flex;flex-direction:column;gap:8px;">' +
               '<div class="product-card__top">' +
                 '<div style="display:flex;gap:6px;flex-wrap:wrap;">' +
@@ -190,7 +191,7 @@
                   formatINR(eff) +
                 '</span>' +
               '</div>' +
-              '<h2 class="product-card__title">' + escapeHtml(p.name) + '</h2>' +
+              '<h2 class="product-card__title"><a href="' + prodHref + '" style="text-decoration:none;color:inherit;">' + escapeHtml(p.name) + '</a></h2>' +
               '<p class="product-card__desc">' + escapeHtml(p.description || '') + '</p>' +
             '</div>' +
             '<footer class="product-card__foot">' +
