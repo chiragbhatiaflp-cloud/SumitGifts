@@ -2,6 +2,10 @@
    Sumit Gifts — Admin Portal (Sidebar Layout, Mobile-Friendly, Neo-Brutalist)
    ========================================================================== */
 
+[hidden] {
+  display: none !important;
+}
+
 .admin-layout {
   min-height: 100vh;
   display: grid;

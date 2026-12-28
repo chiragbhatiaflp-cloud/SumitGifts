@@ -152,14 +152,27 @@
 
       btn.disabled = true;
       btn.textContent = 'Signing in...';
-      var res = await SB.client.auth.signInWithPassword({ email: email, password: pass });
-      if (res.error) {
-        showGateAlert('error', res.error.message || 'Invalid email or password.');
+      try {
+        var res = await SB.client.auth.signInWithPassword({ email: email, password: pass });
+        if (res.error) {
+          showGateAlert('error', res.error.message || 'Invalid email or password.');
+          btn.disabled = false;
+          btn.textContent = 'Sign In to Admin Portal';
+          return;
+        }
+        var profile = await SB.getProfile();
+        if (!profile || profile.role !== 'admin') {
+          showGateAlert('error', 'Signed in, but this account does not have admin role in public.profiles.');
+          btn.disabled = false;
+          btn.textContent = 'Sign In to Admin Portal';
+          return;
+        }
+        global.location.reload();
+      } catch (err) {
+        showGateAlert('error', err.message || 'Sign in failed.');
         btn.disabled = false;
         btn.textContent = 'Sign In to Admin Portal';
-        return;
       }
-      global.location.reload();
     });
 
     document.getElementById('gate-reset-req-form').addEventListener('submit', async function (e) {
