@@ -90,9 +90,22 @@
 
     function showLoginView(msg) {
       gateMsg.textContent = msg || 'Sign in with your administrator credentials.';
+      gate.hidden = false;
+      gate.style.display = 'flex';
+      shell.hidden = true;
+      shell.style.display = 'none';
       deniedBox.hidden = true;
       resetWrap.hidden = true;
       loginForm.hidden = false;
+    }
+
+    function openAdminShell(profile) {
+      document.getElementById('admin-email-badge').textContent = profile.email;
+      gate.hidden = true;
+      gate.style.display = 'none';
+      shell.hidden = false;
+      shell.style.display = 'grid';
+      startInactivityWatcher();
     }
 
     if (!SB || !SB.isConfigured || !SB.client) {
@@ -107,14 +120,15 @@
       var profile = await SB.getProfile();
       if (!profile || profile.role !== 'admin' || String(profile.email).toLowerCase() !== ADMIN_EMAIL) {
         gateMsg.textContent = 'Signed in as ' + user.email;
+        gate.hidden = false;
+        gate.style.display = 'flex';
+        shell.hidden = true;
+        shell.style.display = 'none';
         loginForm.hidden = true;
         resetWrap.hidden = true;
         deniedBox.hidden = false;
       } else {
-        document.getElementById('admin-email-badge').textContent = profile.email;
-        gate.hidden = true;
-        shell.hidden = false;
-        startInactivityWatcher();
+        openAdminShell(profile);
         return true;
       }
     }
@@ -167,7 +181,9 @@
           btn.textContent = 'Sign In to Admin Portal';
           return;
         }
-        global.location.reload();
+        openAdminShell(profile);
+        await loadAllData();
+        wireAdminEvents();
       } catch (err) {
         showGateAlert('error', err.message || 'Sign in failed.');
         btn.disabled = false;
@@ -665,11 +681,10 @@
   /* ------------------------------------------------------------------------
      Init & Event Wiring
      ------------------------------------------------------------------------ */
-  document.addEventListener('DOMContentLoaded', async function () {
-    var ok = await initGate();
-    if (!ok) return;
-
-    await loadAllData();
+  var eventsWired = false;
+  function wireAdminEvents() {
+    if (eventsWired) return;
+    eventsWired = true;
 
     var sidebar = document.getElementById('admin-sidebar');
     var backdrop = document.getElementById('admin-backdrop');
@@ -927,5 +942,12 @@
         showAlert('success', 'Admin password updated.');
       }
     });
+  }
+
+  document.addEventListener('DOMContentLoaded', async function () {
+    var ok = await initGate();
+    if (!ok) return;
+    await loadAllData();
+    wireAdminEvents();
   });
 })(window);
