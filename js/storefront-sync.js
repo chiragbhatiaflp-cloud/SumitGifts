@@ -207,21 +207,59 @@
   }
 
   /* ------------------------------------------------------------------------
-     2b. Sync Sections Visibility & Titles
+     2b. Sync Sections Visibility, Titles & Any New Admin Sections
      ------------------------------------------------------------------------ */
   async function syncSections() {
     if (!SB || !SB.isConfigured || !SB.client) return;
     try {
       var res = await SB.client.from('sections').select('*').order('sort_order', { ascending: true });
       if (res.error || !Array.isArray(res.data)) return;
+
+      var track = document.getElementById('dept-track');
+      var builtIn = { toys: true, essentials: true, sports: true, 'custom-printing': true };
+
       res.data.forEach(function (sec) {
+        // Update built-in homepage sections visibility
         var el = null;
         if (sec.id === 'toys') el = document.getElementById('toys');
         else if (sec.id === 'essentials') el = document.getElementById('essentials');
         else if (sec.id === 'sports') el = document.getElementById('sports');
         else if (sec.id === 'custom-printing') el = document.getElementById('printing');
-        if (el) {
-          el.style.display = sec.is_visible ? '' : 'none';
+        if (el) el.style.display = sec.is_visible ? '' : 'none';
+
+        if (!track) return;
+        var card = track.querySelector('[data-section-slug="' + sec.slug + '"]');
+        if (card) {
+          card.style.display = sec.is_visible ? '' : 'none';
+          var titleEl = card.querySelector('.dept-card__title');
+          if (titleEl && sec.name) titleEl.textContent = sec.name;
+        } else if (!builtIn[sec.slug] && sec.is_visible) {
+          // Dynamically append any new section added in Admin Portal
+          var a = document.createElement('a');
+          a.href = 'category/?section=' + encodeURIComponent(sec.slug);
+          a.className = 'dept-card tilt-card';
+          a.setAttribute('data-section-slug', sec.slug);
+          a.setAttribute('data-cursor-label', 'EXPLORE');
+          a.innerHTML =
+            '<div class="dept-card__glare"></div>' +
+            '<div class="dept-card__head">' +
+              '<div>' +
+                '<span class="dept-card__aisle">AISLE // NEW</span>' +
+                '<h3 class="dept-card__title">' + escapeHtml(sec.name) + '</h3>' +
+              '</div>' +
+              '<span class="dept-card__icon dept-card__icon--yellow">' +
+                '<span class="material-symbols-outlined" aria-hidden="true">category</span>' +
+              '</span>' +
+            '</div>' +
+            '<div class="dept-card__media dept-card__media--contain">' +
+              '<img src="assets/art/toys-box.jpg" alt="' + escapeHtml(sec.name) + '" width="480" height="480" loading="lazy">' +
+            '</div>' +
+            '<p class="dept-card__desc">Explore ' + escapeHtml(sec.name) + ' products at Sumit Gifts.</p>' +
+            '<div class="dept-card__foot">' +
+              '<span>SHOP ' + escapeHtml(sec.name.toUpperCase()) + '</span>' +
+              '<span class="material-symbols-outlined" aria-hidden="true">arrow_outward</span>' +
+            '</div>';
+          track.appendChild(a);
         }
       });
     } catch (e) {
@@ -230,7 +268,8 @@
   }
 
   /* ------------------------------------------------------------------------
-     3. Sync Visible Products from Supabase into Categories (Toys, Essentials, Sports)
+     3. Sync Visible Products into SUMIT_DATA.PRODUCTS (for Cart & Checkout)
+     (Products are displayed on their own /category/<slug> pages.)
      ------------------------------------------------------------------------ */
   async function syncProducts() {
     if (!SB || !SB.isConfigured || !SB.client) return;
@@ -243,7 +282,6 @@
 
       if (res.error || !Array.isArray(res.data) || res.data.length === 0) return;
 
-      // Update global SUMIT_DATA.PRODUCTS so cart & modal use live DB prices & discounts
       var map = {};
       res.data.forEach(function (p) {
         var thumb = (Array.isArray(p.photos) && p.photos.length > 0) ? p.photos[0] : 'assets/art/toys-box.jpg';
@@ -264,91 +302,6 @@
 
       if (DATA) {
         DATA.PRODUCTS = Object.assign({}, DATA.PRODUCTS, map);
-      }
-
-      // Render Sports Grid
-      var sportsGrid = document.querySelector('#sports .sports__grid');
-      var sportsItems = res.data.filter(function (p) { return p.section_id === 'sports' || p.category === 'Sports'; });
-      if (sportsGrid && sportsItems.length > 0) {
-        sportsGrid.innerHTML = sportsItems.map(function (p) {
-          var img = (Array.isArray(p.photos) && p.photos[0]) || 'assets/art/sports-cricket.svg';
-          var eff = effectivePrice(p);
-          var hasDisc = Number(p.discount_percent) > 0;
-          var outOfStock = Number(p.stock) <= 0;
-          return (
-            '<article class="chunky-frame product-card">' +
-              '<div class="product-card__art">' +
-                '<img src="' + escapeHtml(img) + '" alt="' + escapeHtml(p.name) + '" width="400" height="200" loading="lazy" style="object-fit:cover;">' +
-              '</div>' +
-              '<div style="display:flex;flex-direction:column;gap:8px;">' +
-                '<div class="product-card__top">' +
-                  '<div style="display:flex;gap:6px;flex-wrap:wrap;">' +
-                    '<span class="badge badge--green">' + escapeHtml(p.sub_badge || 'SPORTS') + '</span>' +
-                    (p.featured ? '<span class="badge badge--accent">FEATURED</span>' : '') +
-                  '</div>' +
-                  '<span class="product-card__price tabular-nums">' +
-                    (hasDisc ? '<s style="font-size:0.78rem;opacity:0.6;margin-right:4px;">' + formatINR(p.price) + '</s>' : '') +
-                    formatINR(eff) +
-                  '</span>' +
-                '</div>' +
-                '<h3 class="product-card__title">' + escapeHtml(p.name) + '</h3>' +
-                '<p class="product-card__desc">' + escapeHtml(p.description) + '</p>' +
-              '</div>' +
-              '<footer class="product-card__foot">' +
-                '<span class="stock-label">' + (outOfStock ? 'OUT OF STOCK' : escapeHtml(p.unit_label || ('IN STOCK (' + p.stock + ')'))) + '</span>' +
-                '<button type="button" class="chunky-btn chunky-btn--sm chunky-btn--ink add-to-bag" data-product-id="' + escapeHtml(p.id) + '"' + (outOfStock ? ' disabled' : '') + '>' +
-                  (outOfStock ? 'Sold Out' : 'Add to Bag') +
-                '</button>' +
-              '</footer>' +
-            '</article>'
-          );
-        }).join('');
-      }
-
-      // Render Toys Mini-Items
-      var toysList = document.querySelector('#toys .mini-items');
-      var toysItems = res.data.filter(function (p) { return p.section_id === 'toys' || p.category === 'Toys'; });
-      if (toysList && toysItems.length > 0) {
-        toysList.innerHTML = toysItems.map(function (p) {
-          var eff = effectivePrice(p);
-          var outOfStock = Number(p.stock) <= 0;
-          return (
-            '<div class="mini-item stack-item">' +
-              '<div>' +
-                '<p class="mini-item__name">' + escapeHtml(p.name) + '</p>' +
-                '<p class="mini-item__price tabular-nums">' + formatINR(eff) +
-                  (Number(p.discount_percent) > 0 ? ' <span class="badge badge--accent" style="font-size:0.62rem;">-' + p.discount_percent + '%</span>' : '') +
-                '</p>' +
-              '</div>' +
-              '<button type="button" class="chunky-btn chunky-btn--sm chunky-btn--secondary add-to-bag" data-product-id="' + escapeHtml(p.id) + '"' + (outOfStock ? ' disabled' : '') + '>' +
-                (outOfStock ? 'Sold Out' : 'Add') +
-              '</button>' +
-            '</div>'
-          );
-        }).join('');
-      }
-
-      // Render Essentials Mini-Items
-      var essList = document.querySelector('#essentials .mini-items');
-      var essItems = res.data.filter(function (p) { return p.category === 'Essentials'; });
-      if (essList && essItems.length > 0) {
-        essList.innerHTML = essItems.map(function (p) {
-          var eff = effectivePrice(p);
-          var outOfStock = Number(p.stock) <= 0;
-          return (
-            '<div class="mini-item stack-item">' +
-              '<div>' +
-                '<p class="mini-item__name">' + escapeHtml(p.name) + '</p>' +
-                '<p class="mini-item__price tabular-nums">' + formatINR(eff) +
-                  (Number(p.discount_percent) > 0 ? ' <span class="badge badge--accent" style="font-size:0.62rem;">-' + p.discount_percent + '%</span>' : '') +
-                '</p>' +
-              '</div>' +
-              '<button type="button" class="chunky-btn chunky-btn--sm chunky-btn--secondary add-to-bag" data-product-id="' + escapeHtml(p.id) + '"' + (outOfStock ? ' disabled' : '') + '>' +
-                (outOfStock ? 'Sold Out' : 'Add') +
-              '</button>' +
-            '</div>'
-          );
-        }).join('');
       }
 
       if (global.SUMIT_CART && typeof global.SUMIT_CART.refresh === 'function') {

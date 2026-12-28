@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Category — Sumit Gifts</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Azeret+Mono:wght@700&family=Overpass:wght@500;700;800&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/tokens.css">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/sections.css">
+  <link rel="stylesheet" href="../css/auth.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a href="../index.html" class="brand">
+        <span class="brand__mark" aria-hidden="true">S</span>
+        <span class="brand__text">
+          <span class="brand__name">Sumit Gifts</span>
+          <span class="brand__tag">GIFTS · GEAR · PRINT</span>
+        </span>
+      </a>
+      <div class="header-actions">
+        <a id="cat-back-btn" href="../index.html" class="chunky-btn chunky-btn--sm chunky-btn--secondary">
+          <span class="material-symbols-outlined" aria-hidden="true">arrow_back</span>
+          <span>Back</span>
+        </a>
+        <button id="cart-button" type="button" aria-label="Open shopping bag" class="chunky-btn cart-btn">
+          <span class="material-symbols-outlined" aria-hidden="true">shopping_bag</span>
+          <span id="cart-count" class="cart-badge tabular-nums" role="status" aria-live="polite">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="orders-page bg-dots">
+    <div class="container">
+      <div class="section-head-row" style="margin-bottom:28px;">
+        <div>
+          <span id="cat-badge" class="badge badge--accent" style="margin-bottom:8px;">CATEGORY</span>
+          <h1 id="cat-title" class="section-heading">Loading...</h1>
+        </div>
+        <span id="cat-count" class="stock-label"></span>
+      </div>
+
+      <div id="cat-products-grid" class="sports__grid" style="padding:0;">
+        <div class="chunky-frame" style="padding:28px;grid-column:1/-1;">
+          <p style="margin:0;font-weight:700;">Loading products...</p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Shopping Bag Drawer -->
+  <div class="drawer-backdrop" id="drawer-backdrop" aria-hidden="true"></div>
+  <aside class="cart-drawer" id="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="cart-drawer-title" aria-hidden="true">
+    <div class="cart-drawer__head">
+      <div>
+        <h2 id="cart-drawer-title" class="cart-drawer__title">Your Bag</h2>
+        <span class="stock-label" id="cart-drawer-count" style="color:var(--color-ink);">0 Items</span>
+      </div>
+      <button type="button" id="cart-close" aria-label="Close shopping bag" class="chunky-btn chunky-btn--sm chunky-btn--secondary">
+        <span class="material-symbols-outlined" aria-hidden="true">close</span>
+      </button>
+    </div>
+    <div class="cart-drawer__body" id="cart-items-list"></div>
+    <div class="cart-drawer__foot">
+      <div class="cart-summary-row">
+        <span>Subtotal</span>
+        <span id="cart-subtotal" class="tabular-nums">₹0</span>
+      </div>
+      <div class="cart-foot-actions">
+        <button type="button" id="cart-checkout-btn" class="chunky-btn chunky-btn--primary">
+          <span>Checkout (COD)</span>
+          <span class="material-symbols-outlined" aria-hidden="true">check_circle</span>
+        </button>
+        <button type="button" id="cart-clear-btn" class="chunky-btn chunky-btn--secondary">Clear</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- COD Checkout Modal -->
+  <div class="catalog-modal" id="checkout-modal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="catalog-modal__panel" style="max-width:520px;">
+      <div class="catalog-modal__head">
+        <h2 style="margin:0;font-family:var(--font-display);font-size:1.3rem;">Cash on Delivery Checkout</h2>
+        <button type="button" id="checkout-close" aria-label="Close checkout" class="chunky-btn chunky-btn--sm chunky-btn--accent">
+          <span class="material-symbols-outlined" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <div class="catalog-modal__body" style="grid-template-columns:1fr;">
+        <div id="checkout-alert" class="auth-alert" role="alert"></div>
+        <form id="checkout-form" class="checkout-modal-body" novalidate>
+          <div class="checkout-summary-box">
+            <span>Total (Verified on Server)</span>
+            <span id="checkout-total-preview" class="tabular-nums">₹0</span>
+          </div>
+          <div class="field-group">
+            <label for="checkout-name" class="field-label">Full Name</label>
+            <input id="checkout-name" type="text" class="chunky-input" required>
+          </div>
+          <div class="field-group">
+            <label for="checkout-phone" class="field-label">Phone Number</label>
+            <input id="checkout-phone" type="tel" class="chunky-input" required>
+          </div>
+          <div class="field-group">
+            <label for="checkout-address" class="field-label">Delivery Address</label>
+            <textarea id="checkout-address" rows="3" class="chunky-input" required></textarea>
+          </div>
+          <div class="field-group">
+            <label for="checkout-notes" class="field-label">Order Notes (Optional)</label>
+            <input id="checkout-notes" type="text" class="chunky-input">
+          </div>
+          <button id="checkout-submit-btn" type="submit" class="chunky-btn chunky-btn--lg chunky-btn--green" style="width:100%;">Place COD Order</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">
+    <span class="material-symbols-outlined" aria-hidden="true">check_circle</span>
+    <span id="toast-msg">Added to bag</span>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../js/supabase-config.js"></script>
+  <script src="../js/data.js"></script>
+  <script src="../js/cart.js"></script>
+  <script src="../js/category-page.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      if (window.SUMIT_CART && typeof window.SUMIT_CART.init === 'function') {
+        window.SUMIT_CART.init();
+      }
+    });
+  </script>
+</body>
+</html>
