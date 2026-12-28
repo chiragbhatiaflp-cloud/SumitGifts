@@ -50,6 +50,58 @@
   color: var(--color-on-surface-variant);
 }
 
+.login-mode-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.login-mode-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 12px;
+  border: var(--border-thick);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-container);
+  color: var(--color-ink);
+  font-family: var(--font-label);
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: transform 100ms ease, box-shadow 100ms ease, background 100ms ease;
+}
+
+.login-mode-btn.is-active {
+  background: var(--color-accent);
+  box-shadow: 4px 4px 0 0 var(--color-ink);
+  transform: translate(-1px, -1px);
+}
+
+.login-mode-btn--admin.is-active {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+.admin-login-banner {
+  padding: 10px 12px;
+  border: 3px solid var(--color-ink);
+  border-radius: var(--radius-sm);
+  background: var(--color-primary-container);
+  color: var(--color-on-primary-container);
+  font-size: 0.85rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.admin-login-banner[hidden] {
+  display: none !important;
+}
+
 .auth-form {
   display: flex;
   flex-direction: column;

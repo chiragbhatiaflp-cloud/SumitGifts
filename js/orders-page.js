@@ -70,7 +70,7 @@
     if (orders.length === 0) {
       listEl.innerHTML =
         '<div class="order-card" style="text-align:center;padding:40px 20px;">' +
-          '<p style="margin:0;font-family:var(--font-display);font-size:1.3rem;">No Orders Yet</p>' +
+          '<p style="margin:0;font-family:var(--font-display);font-size:1.3rem;">No orders yet</p>' +
           '<p style="margin:6px 0 14px;color:var(--color-on-surface-variant);">Add toys, sports gear, or essentials to your bag and place a Cash on Delivery order.</p>' +
           '<a href="index.html" class="chunky-btn chunky-btn--primary" style="width:fit-content;margin:0 auto;">Browse Storefront</a>' +
         '</div>';

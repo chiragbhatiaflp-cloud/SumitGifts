@@ -35,9 +35,26 @@
     <div class="auth-shell">
       <div class="auth-card">
         <div class="auth-card__head">
-          <span class="badge badge--accent" style="width:fit-content;">WELCOME BACK</span>
-          <h1 class="auth-card__title">Login</h1>
-          <p class="auth-card__sub">Sign in with your email and password to view your orders or shop.</p>
+          <span id="login-role-badge" class="badge badge--accent" style="width:fit-content;">CUSTOMER LOGIN</span>
+          <h1 id="login-title" class="auth-card__title">Login</h1>
+          <p id="login-subtitle" class="auth-card__sub">Sign in with your email and password to view your orders or shop.</p>
+        </div>
+
+        <!-- User vs Admin Login Switcher -->
+        <div class="login-mode-tabs" role="tablist" aria-label="Login type">
+          <button type="button" id="mode-user-btn" class="login-mode-btn is-active" role="tab" aria-selected="true">
+            <span class="material-symbols-outlined" aria-hidden="true" style="font-size:18px;">person</span>
+            <span>Login as User</span>
+          </button>
+          <button type="button" id="mode-admin-btn" class="login-mode-btn login-mode-btn--admin" role="tab" aria-selected="false">
+            <span class="material-symbols-outlined" aria-hidden="true" style="font-size:18px;">admin_panel_settings</span>
+            <span>Login as Admin</span>
+          </button>
+        </div>
+
+        <div id="admin-login-banner" class="admin-login-banner" hidden>
+          <span class="material-symbols-outlined" aria-hidden="true" style="font-size:20px;">verified_user</span>
+          <span>Admin access is restricted to <strong>chiragbhatiaflp@gmail.com</strong>.</span>
         </div>
 
         <div id="auth-alert" class="auth-alert" role="alert"></div>
@@ -54,13 +71,13 @@
           </div>
 
           <button id="login-submit" type="submit" class="chunky-btn chunky-btn--lg chunky-btn--primary" style="width:100%;">
-            Login to Sumit Gifts
+            Login as User
           </button>
         </form>
 
-        <div class="auth-links">
+        <div id="login-footer-links" class="auth-links">
           <a href="forgot-password.html">Forgot password?</a>
-          <a href="signup.html">New here? Create account</a>
+          <a id="login-signup-link" href="signup.html">New here? Create account</a>
         </div>
       </div>
     </div>
