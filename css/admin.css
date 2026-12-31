@@ -9,14 +9,14 @@
 .admin-layout {
   min-height: 100vh;
   display: grid;
-  grid-template-columns: 270px 1fr;
-  background: var(--color-surface-container);
+  grid-template-columns: 256px 1fr;
+  background: var(--color-bg);
 }
 
 /* Sidebar */
 .admin-sidebar {
   background: var(--color-surface);
-  border-right: var(--border-thick);
+  border-right: 1px solid var(--color-outline);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -32,7 +32,7 @@
   align-items: center;
   gap: 10px;
   padding-bottom: 16px;
-  border-bottom: var(--border-thick);
+  border-bottom: 1px solid var(--color-outline);
   margin-bottom: 16px;
   text-decoration: none;
   color: var(--color-ink);
@@ -41,7 +41,7 @@
 .admin-nav {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 4px;
 }
 
 .admin-nav__btn {
@@ -49,28 +49,30 @@
   align-items: center;
   gap: 10px;
   width: 100%;
-  padding: 11px 14px;
-  border: 3px solid transparent;
-  border-radius: var(--radius-sm);
+  height: 36px;
+  padding: 0 12px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-md);
   background: transparent;
-  color: var(--color-ink);
+  color: var(--color-on-surface-variant);
   font-family: var(--font-body);
-  font-size: 0.96rem;
-  font-weight: 800;
+  font-size: 0.875rem;
+  font-weight: 500;
   text-align: left;
   cursor: pointer;
-  transition: transform 100ms ease, box-shadow 100ms ease, background 100ms ease;
+  transition: background-color 150ms var(--ease-press), color 150ms var(--ease-press), border-color 150ms var(--ease-press);
 }
 
 .admin-nav__btn:hover {
   background: var(--color-surface-container);
-  border-color: var(--color-ink);
+  color: var(--color-ink);
 }
 
 .admin-nav__btn.is-active {
-  background: var(--color-accent);
-  border-color: var(--color-ink);
-  box-shadow: 4px 4px 0 0 var(--color-ink);
+  background: var(--color-primary-container);
+  color: var(--color-on-primary-container);
+  border-color: rgba(180, 83, 42, 0.22);
+  font-weight: 600;
 }
 
 .admin-sidebar__foot {
@@ -131,39 +133,41 @@
 
 .stat-card {
   background: var(--color-surface);
-  border: var(--border-thick);
-  border-radius: var(--radius-md);
+  border: 1px solid var(--color-outline);
+  border-radius: var(--radius-lg);
   box-shadow: var(--shadow-frame);
-  padding: 18px;
+  padding: 20px;
   display: flex;
   flex-direction: column;
   gap: 6px;
 }
 
-.stat-card--yellow { background: var(--color-accent); }
-.stat-card--blue { background: var(--color-primary-container); }
-.stat-card--green { background: var(--color-tertiary-container); }
-.stat-card--red { background: var(--color-terracotta-container); }
+.stat-card--yellow,
+.stat-card--blue,
+.stat-card--green,
+.stat-card--red {
+  background: var(--color-surface);
+}
 
 .stat-card__label {
-  font-family: var(--font-label);
-  font-size: 0.72rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--color-on-surface-variant);
 }
 
 .stat-card__val {
-  font-family: var(--font-display);
-  font-size: 1.9rem;
+  font-family: var(--font-body);
+  font-size: 1.875rem;
+  font-weight: 600;
   line-height: 1.1;
 }
 
 /* Admin Panels & Tables */
 .admin-panel {
   background: var(--color-surface);
-  border: var(--border-thick);
-  border-radius: var(--radius-md);
+  border: 1px solid var(--color-outline);
+  border-radius: var(--radius-lg);
   box-shadow: var(--shadow-frame);
   padding: 20px;
   display: flex;
@@ -178,7 +182,7 @@
   justify-content: space-between;
   gap: 12px;
   padding-bottom: 12px;
-  border-bottom: var(--border-thick);
+  border-bottom: 1px solid var(--color-outline);
 }
 
 .admin-table-wrap {
@@ -235,20 +239,22 @@
 }
 
 .filter-pill {
-  padding: 7px 12px;
-  border: 3px solid var(--color-ink);
+  padding: 6px 12px;
+  border: 1px solid var(--color-outline);
   border-radius: var(--radius-sm);
   background: var(--color-surface);
-  font-family: var(--font-label);
-  font-size: 0.72rem;
-  font-weight: 700;
-  text-transform: uppercase;
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--color-on-surface-variant);
   cursor: pointer;
+  transition: background-color 150ms var(--ease-press), color 150ms var(--ease-press);
 }
 
 .filter-pill.is-active {
-  background: var(--color-accent);
-  box-shadow: 3px 3px 0 0 var(--color-ink);
+  background: var(--color-primary-container);
+  color: var(--color-on-primary-container);
+  border-color: rgba(180, 83, 42, 0.3);
 }
 
 /* Product Grid in Admin */
@@ -260,21 +266,21 @@
 
 .admin-product-card {
   background: var(--color-surface);
-  border: var(--border-thick);
-  border-radius: var(--radius-md);
+  border: 1px solid var(--color-outline);
+  border-radius: var(--radius-lg);
   box-shadow: var(--shadow-frame);
-  padding: 14px;
+  padding: 16px;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 12px;
 }
 
 .admin-product-card__img {
   width: 100%;
-  height: 150px;
+  height: 156px;
   object-fit: cover;
-  border: 3px solid var(--color-ink);
-  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-outline);
+  border-radius: var(--radius-md);
   background: var(--color-surface-container);
 }
 

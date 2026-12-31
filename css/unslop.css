@@ -1,0 +1,455 @@
+/* ==========================================================================
+   Sumit Gifts — Unslop Redesign Layer (Warm Craft Storefront)
+   World: Kraft paper, ceramic mug glaze & neighborhood shopfront light
+   ========================================================================== */
+
+/* 1. Hide slop overlays (gift-box preloader, custom cursor, marquee banners, stickers) */
+.preloader,
+.custom-cursor,
+.marquee,
+.spotlight-card__sticker,
+.dept-progress,
+.dept-card__glare {
+  display: none !important;
+}
+
+/* 2. Quiet Top Bar & Header */
+.announce-bar {
+  background: var(--color-ink);
+  color: var(--color-surface);
+  border-bottom: 1px solid var(--color-outline);
+  padding: 6px 0;
+}
+
+.announce-bar__inner {
+  font-family: var(--font-label);
+  font-size: 0.72rem;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  text-transform: none;
+  color: rgba(253, 251, 247, 0.85);
+}
+
+.site-header {
+  background: rgba(253, 251, 247, 0.94);
+  backdrop-filter: blur(8px);
+  color: var(--color-ink);
+  border-bottom: 1px solid var(--color-outline);
+  box-shadow: none;
+}
+
+.site-header.is-scrolled {
+  box-shadow: 0 2px 10px rgba(31, 27, 22, 0.05);
+}
+
+.site-header__inner {
+  min-height: 64px;
+  padding-block: 10px;
+}
+
+.scroll-progress {
+  height: 2px;
+  bottom: -1px;
+  background: var(--color-primary);
+}
+
+.brand__mark {
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--color-outline);
+  border-radius: var(--radius-md);
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  box-shadow: none;
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+}
+
+.brand:hover .brand__mark {
+  transform: none;
+}
+
+.brand__name {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 1.0625rem;
+  letter-spacing: -0.01em;
+}
+
+.brand__tag {
+  font-family: var(--font-label);
+  font-size: 0.6875rem;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  text-transform: none;
+  color: var(--color-muted);
+}
+
+.nav-link {
+  padding: 6px 12px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--color-on-surface-variant);
+}
+
+.nav-link:hover {
+  border-color: transparent;
+  background: var(--color-surface-container);
+  color: var(--color-ink);
+}
+
+.nav-link--highlight {
+  background: transparent;
+  border-color: transparent;
+  color: var(--color-primary);
+}
+
+.nav-link.is-active {
+  background: var(--color-surface-container);
+  color: var(--color-ink);
+  border-color: var(--color-outline);
+}
+
+.cart-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-md);
+}
+
+.cart-badge {
+  top: -6px;
+  right: -6px;
+  min-width: 20px;
+  height: 20px;
+  border: 1px solid var(--color-surface);
+  font-size: 0.6875rem;
+  font-weight: 500;
+}
+
+.mobile-nav {
+  border-top: 1px solid var(--color-outline);
+  background: var(--color-surface);
+}
+
+.mobile-nav a {
+  border: 1px solid var(--color-outline);
+  border-radius: var(--radius-md);
+  background: var(--color-bg);
+  font-family: var(--font-body);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  text-transform: none;
+}
+
+/* 3. Typography Hierarchy */
+.section-kicker {
+  font-family: var(--font-label);
+  font-size: 0.75rem;
+  font-weight: 500;
+  text-transform: none;
+  letter-spacing: 0.01em;
+  color: var(--color-primary);
+}
+
+.section-heading {
+  font-family: var(--font-display);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+
+/* 4. Asymmetric Split Hero */
+.hero {
+  border-bottom: 1px solid var(--color-outline);
+  padding-block: clamp(48px, 7vw, 96px);
+}
+
+.hero__grid {
+  gap: clamp(32px, 5vw, 64px);
+}
+
+.hero__title {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: var(--text-display-lg);
+  line-height: 1.04;
+  letter-spacing: -0.025em;
+}
+
+.hero__desc {
+  font-size: clamp(1rem, 1vw + 0.5rem, 1.1875rem);
+  max-width: 36rem;
+}
+
+.hero__chips {
+  gap: 8px;
+}
+
+.hero__chip {
+  font-family: var(--font-body);
+  font-size: 0.8125rem;
+  font-weight: 400;
+  text-transform: none;
+  border: 1px solid var(--color-outline);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  color: var(--color-on-surface-variant);
+}
+
+.hero__frame {
+  padding: 16px;
+  border-radius: var(--radius-xl);
+}
+
+.hero__frame-head {
+  border-bottom: 1px solid var(--color-outline);
+  font-family: var(--font-label);
+  font-size: 0.75rem;
+  font-weight: 400;
+  text-transform: none;
+  color: var(--color-muted);
+}
+
+.hero__stage {
+  border: 1px solid var(--color-outline);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface-container);
+}
+
+.hero__stage-hint {
+  background: rgba(31, 27, 22, 0.78);
+  color: var(--color-surface);
+  border: none;
+  border-radius: var(--radius-sm);
+  font-size: 0.6875rem;
+  font-weight: 400;
+  text-transform: none;
+}
+
+.hero__frame-title {
+  font-weight: 600;
+}
+
+/* 5. Departments — Clean 4-Column Responsive Grid (no horizontal scroll trap) */
+.departments {
+  border-bottom: 1px solid var(--color-outline);
+  background: var(--color-bg);
+}
+
+.departments.is-pinned {
+  min-height: auto;
+  padding-block: var(--space-section);
+}
+
+.departments.is-pinned .dept-track,
+.dept-track {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)) !important;
+  gap: 20px !important;
+  width: 100% !important;
+  padding: 0 !important;
+  transform: none !important;
+}
+
+.departments.is-pinned .dept-card,
+.dept-card {
+  width: auto !important;
+  border: 1px solid var(--color-outline);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-frame);
+  background: var(--color-surface);
+  padding: 20px;
+  transform: none !important;
+  transition: box-shadow 180ms var(--ease-press), border-color 180ms var(--ease-press);
+}
+
+.dept-card:hover {
+  box-shadow: var(--shadow-frame-hover);
+  border-color: var(--color-outline-strong);
+}
+
+.dept-card--featured {
+  background: var(--color-primary-container);
+  color: var(--color-ink);
+  border-color: rgba(180, 83, 42, 0.25);
+}
+
+.dept-card__aisle {
+  font-family: var(--font-label);
+  font-size: 0.75rem;
+  font-weight: 400;
+  text-transform: none;
+  color: var(--color-muted);
+}
+
+.dept-card__title {
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: 1.5rem;
+}
+
+.dept-card__icon {
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--color-outline);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-container) !important;
+  color: var(--color-on-surface-variant) !important;
+  box-shadow: none !important;
+}
+
+.dept-card__media {
+  border: 1px solid var(--color-outline);
+  border-radius: var(--radius-md);
+  background: var(--color-surface-container);
+}
+
+.dept-card__foot {
+  border-top: 1px solid var(--color-outline);
+  padding-top: 12px;
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-transform: none;
+  color: var(--color-primary);
+}
+
+/* 6. Product Cards, Print Studio, Spotlights & Shop Gallery */
+.print-studio,
+.sports,
+.spotlight,
+.about-shop {
+  border-bottom: 1px solid var(--color-outline);
+}
+
+.product-card,
+.spotlight-card,
+.owner-card,
+.about-story,
+.almirah-showcase,
+.studio-controls,
+.studio-preview,
+.shop-photo-card {
+  border: 1px solid var(--color-outline) !important;
+  border-radius: var(--radius-lg) !important;
+  box-shadow: var(--shadow-frame) !important;
+  background: var(--color-surface) !important;
+}
+
+.product-card__art,
+.spotlight-card__media,
+.owner-card__frame,
+.almirah-showcase__media,
+.shop-photo-card__media {
+  border: 1px solid var(--color-outline) !important;
+  border-radius: var(--radius-md) !important;
+}
+
+.product-card__title,
+.about-story__title,
+.owner-card__name {
+  font-family: var(--font-display);
+  font-weight: 400;
+}
+
+.owner-card__top,
+.owner-card__footer {
+  border-color: var(--color-outline) !important;
+  font-family: var(--font-body);
+  text-transform: none;
+}
+
+.owner-card__role,
+.stock-label {
+  font-family: var(--font-label);
+  font-size: 0.75rem;
+  font-weight: 400;
+  text-transform: none;
+  color: var(--color-muted);
+}
+
+.mini-item {
+  border: 1px solid var(--color-outline) !important;
+  border-radius: var(--radius-md) !important;
+  background: var(--color-bg) !important;
+}
+
+.shop-info-box {
+  border: 1px solid var(--color-outline) !important;
+  border-radius: var(--radius-md) !important;
+  background: var(--color-bg) !important;
+}
+
+/* Badges semantic quiet tones */
+.badge--accent,
+.badge--blue {
+  background: var(--color-primary-container);
+  color: var(--color-on-primary-container);
+  border-color: rgba(180, 83, 42, 0.22);
+}
+
+.badge--green,
+.badge--green-solid {
+  background: var(--color-tertiary-container);
+  color: var(--color-on-tertiary-container);
+  border-color: rgba(22, 121, 76, 0.22);
+}
+
+.badge--surface {
+  background: var(--color-surface-container);
+  color: var(--color-on-surface-variant);
+}
+
+.badge--terracotta {
+  background: var(--color-terracotta-container);
+  color: var(--color-on-terracotta-container);
+  border-color: rgba(194, 59, 59, 0.25);
+}
+
+/* 7. Drawers, Modals & Footer */
+.cart-drawer,
+.catalog-modal__panel {
+  border: 1px solid var(--color-outline);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-frame-lg);
+}
+
+.cart-drawer {
+  border-radius: 0;
+  border-left: 1px solid var(--color-outline);
+}
+
+.cart-drawer__head,
+.cart-drawer__foot,
+.catalog-modal__head {
+  border-color: var(--color-outline);
+}
+
+.site-footer {
+  background: var(--color-ink);
+  color: var(--color-surface);
+  border-top: 1px solid var(--color-outline);
+}
+
+.footer-bottom {
+  border-top: 1px solid rgba(253, 251, 247, 0.14);
+  font-family: var(--font-label);
+  font-size: 0.75rem;
+  font-weight: 400;
+  text-transform: none;
+  color: rgba(253, 251, 247, 0.72);
+}
+
+/* 8. Toast */
+.toast {
+  border: 1px solid var(--color-outline);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-frame-lg);
+  background: var(--color-ink);
+  color: var(--color-surface);
+}

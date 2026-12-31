@@ -43,8 +43,8 @@
 .pdp-main-frame {
   position: relative;
   background: var(--color-surface);
-  border: var(--border-thick);
-  border-radius: var(--radius-md);
+  border: 1px solid var(--color-outline);
+  border-radius: var(--radius-xl);
   box-shadow: var(--shadow-frame-lg);
   overflow: hidden;
   aspect-ratio: 1 / 1;
@@ -119,10 +119,10 @@
 /* Info Panel */
 .pdp-info {
   background: var(--color-surface);
-  border: var(--border-thick);
-  border-radius: var(--radius-md);
+  border: 1px solid var(--color-outline);
+  border-radius: var(--radius-xl);
   box-shadow: var(--shadow-frame-lg);
-  padding: clamp(20px, 3vw, 32px);
+  padding: clamp(22px, 3vw, 32px);
   display: flex;
   flex-direction: column;
   gap: 18px;
@@ -131,8 +131,9 @@
 .pdp-title {
   margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(1.6rem, 2.8vw, 2.3rem);
-  line-height: 1.12;
+  font-size: clamp(1.8rem, 2.8vw, 2.5rem);
+  font-weight: 400;
+  line-height: 1.1;
 }
 
 .pdp-price-row {

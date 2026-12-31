@@ -9,29 +9,15 @@
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Azeret+Mono:wght@700&family=Overpass:wght@500;700;800&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
 
   <!-- Separated Stylesheets -->
   <link rel="stylesheet" href="css/tokens.css">
   <link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/sections.css">
   <link rel="stylesheet" href="css/auth.css">
+  <link rel="stylesheet" href="css/unslop.css">
   <link rel="stylesheet" href="tap-effect.css">
-
-  <!-- Progressive enhancement: show gift-box preloader only when JS runs and motion is allowed -->
-  <script>
-    (function () {
-      var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if (!reduce) {
-        document.documentElement.classList.add('preloader-active');
-        // Hard failsafe so page is NEVER trapped behind the preloader
-        window.__preloaderFailsafe = setTimeout(function () {
-          document.documentElement.classList.remove('preloader-active');
-          if (document.body) document.body.classList.remove('preloader-lock');
-        }, 3200);
-      }
-    })();
-  </script>
 </head>
 <body>
 
@@ -126,11 +112,11 @@
         <div class="hero__copy">
           <span class="badge badge--thick badge--accent" role="status">
             <span class="material-symbols-outlined" aria-hidden="true">storefront</span>
-            <span>YOUR NEIGHBORHOOD GIFT &amp; PRINT SHOP</span>
+            <span>Nagri, Palampur · Open daily 10 AM – 9 PM</span>
           </span>
 
           <h1 id="hero-heading" class="hero__title" data-split-hero>
-            Bold Gifts, Play Gear &amp; Custom Prints.
+            Gifts, Play Gear &amp; Same-Day Custom Prints
           </h1>
 
           <p class="hero__desc">
@@ -219,8 +205,8 @@
       <div class="container departments__inner">
         <div class="section-head-row">
           <div>
-            <span class="section-kicker">SHOP BY AISLE</span>
-            <h2 id="dept-heading" class="section-heading">Four Chunky Departments</h2>
+            <span class="section-kicker">Shop by aisle</span>
+            <h2 id="dept-heading" class="section-heading">Four Departments</h2>
           </div>
           <p class="section-sub">
             Click any framed aisle below to jump straight to featured gear, gift picks, or our custom print counter.

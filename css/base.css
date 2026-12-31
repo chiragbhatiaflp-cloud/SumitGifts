@@ -29,7 +29,7 @@ body {
   font-family: var(--font-body);
   font-size: var(--text-body-md);
   line-height: 1.55;
-  font-weight: 500;
+  font-weight: 400;
   background-color: var(--color-bg);
   color: var(--color-ink);
   overflow-x: clip;
@@ -110,35 +110,29 @@ button {
 }
 
 /* Accessible focus ring */
-:is(a, button, input, [tabindex]):focus-visible {
-  outline: 4px solid var(--color-primary);
+:is(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--color-primary);
   outline-offset: 2px;
 }
 
-/* Subtle graph/dot background textures */
-.bg-dots {
-  background-image: radial-gradient(rgba(17, 17, 17, 0.14) 1.5px, transparent 1.5px);
-  background-size: 20px 20px;
-}
-
+/* Calm paper surfaces (no decorative grid/dot noise) */
+.bg-dots,
 .bg-grid {
-  background-image:
-    linear-gradient(to right, rgba(17, 17, 17, 0.06) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(17, 17, 17, 0.06) 1px, transparent 1px);
-  background-size: 32px 32px;
+  background-color: var(--color-bg);
+  background-image: none;
 }
 
-/* Chunky Neo-Brutalist Surfaces */
+/* Quiet Editorial Frames */
 .chunky-frame {
-  border: var(--border-thick);
-  border-radius: var(--radius-md);
+  border: 1px solid var(--color-outline);
+  border-radius: var(--radius-lg);
   box-shadow: var(--shadow-frame);
   background: var(--color-surface);
 }
 
 .chunky-frame-lg {
-  border: var(--border-thick);
-  border-radius: var(--radius-md);
+  border: 1px solid var(--color-outline);
+  border-radius: var(--radius-xl);
   box-shadow: var(--shadow-frame-lg);
   background: var(--color-surface);
 }
@@ -151,50 +145,60 @@ button {
   align-items: center;
   justify-content: center;
   gap: var(--space-sm);
-  border: var(--border-thick);
-  border-radius: var(--radius-sm);
+  height: 40px;
+  border: 1px solid var(--color-outline);
+  border-radius: var(--radius-md);
   box-shadow: var(--shadow-btn);
-  font-family: var(--font-label);
-  font-size: var(--text-label-sm);
-  font-weight: 700;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  padding: 10px 18px;
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  text-transform: none;
+  padding: 0 18px;
   transition: transform var(--dur-press) var(--ease-press),
               box-shadow var(--dur-press) var(--ease-press),
-              background-color var(--dur-fast) ease,
-              color var(--dur-fast) ease;
-  will-change: transform;
+              background-color var(--dur-fast) var(--ease-press),
+              border-color var(--dur-fast) var(--ease-press),
+              color var(--dur-fast) var(--ease-press);
 }
 
 .chunky-btn--sm {
-  border-width: 2px;
-  padding: 6px 12px;
-  font-size: 0.72rem;
+  height: 34px;
+  padding: 0 12px;
+  font-size: 0.8125rem;
+  border-radius: var(--radius-sm);
 }
 
 .chunky-btn--lg {
-  padding: 14px 24px;
-  font-size: var(--text-label-lg);
+  height: 46px;
+  padding: 0 22px;
+  font-size: 0.9375rem;
 }
 
 .chunky-btn:hover:not(:disabled) {
-  transform: translate(-2px, -2px);
   box-shadow: var(--shadow-btn-hover);
+  border-color: var(--color-outline-strong);
 }
 
 .chunky-btn:active:not(:disabled) {
-  transform: translate(2px, 2px);
+  transform: scale(0.98);
   box-shadow: var(--shadow-btn-active);
+}
+
+.chunky-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
 }
 
 .chunky-btn--primary {
   background: var(--color-primary);
   color: var(--color-on-primary);
+  border-color: var(--color-primary);
 }
 
 .chunky-btn--primary:hover:not(:disabled) {
-  background: #1a3799;
+  background: var(--color-primary-hover);
+  border-color: var(--color-primary-hover);
 }
 
 .chunky-btn--secondary {
@@ -209,58 +213,52 @@ button {
 .chunky-btn--ink {
   background: var(--color-ink);
   color: var(--color-surface);
+  border-color: var(--color-ink);
+}
+
+.chunky-btn--ink:hover:not(:disabled) {
+  background: #332d25;
 }
 
 .chunky-btn--green {
   background: var(--color-tertiary);
   color: var(--color-on-tertiary);
+  border-color: var(--color-tertiary);
 }
 
 .chunky-btn--accent {
-  background: var(--color-accent);
-  color: var(--color-on-accent);
+  background: var(--color-surface-container);
+  color: var(--color-ink);
+  border-color: var(--color-outline);
+}
+
+.chunky-btn--accent:hover:not(:disabled) {
+  background: var(--color-surface-container-high);
 }
 
 .ripple-wave {
-  position: absolute;
-  border-radius: 50%;
-  transform: scale(0);
-  background: rgba(255, 225, 53, 0.55);
-  pointer-events: none;
-  animation: ripple-expand 520ms ease-out forwards;
+  display: none;
 }
 
-.chunky-btn--accent .ripple-wave,
-.chunky-btn--secondary .ripple-wave {
-  background: rgba(30, 64, 175, 0.28);
-}
-
-@keyframes ripple-expand {
-  to {
-    transform: scale(3.6);
-    opacity: 0;
-  }
-}
-
-/* Badges */
+/* Badges — quiet mono/sans labels with hairlines */
 .badge {
   display: inline-flex;
   align-items: center;
   gap: 6px;
   padding: 4px 10px;
-  border: var(--border-thin);
+  border: 1px solid var(--color-outline);
   border-radius: var(--radius-sm);
   font-family: var(--font-label);
-  font-size: var(--text-label-sm);
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  text-transform: none;
   line-height: 1.2;
 }
 
 .badge--thick {
-  border-width: 4px;
-  padding: 6px 14px;
+  border-width: 1px;
+  padding: 5px 12px;
 }
 
 .badge--accent {

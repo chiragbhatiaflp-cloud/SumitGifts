@@ -1,82 +1,94 @@
 /* ==========================================================================
-   Sumit Gifts — Design Tokens (Neo-Brutalist Storefront)
+   Sumit Gifts — Unslop Design Tokens (Warm Craft Storefront)
+   World: Warm kraft paper, ceramic glaze & neighborhood shopfront light
    ========================================================================== */
 
 :root {
-  /* Core Palette */
-  --color-accent: #ffe135;
-  --color-on-accent: #111111;
-  --color-primary: #1e40af;
-  --color-on-primary: #ffffff;
-  --color-primary-container: #dbeafe;
-  --color-on-primary-container: #1e3a8a;
-  --color-tertiary: #15803d;
-  --color-on-tertiary: #ffffff;
-  --color-tertiary-container: #dcfce7;
-  --color-on-tertiary-container: #14532d;
-  --color-terracotta: #a83e1b;
-  --color-on-terracotta: #ffffff;
-  --color-terracotta-container: #fde8e1;
-  --color-on-terracotta-container: #5c200d;
+  /* Warm Light Neutral Ramp */
+  --color-bg: #f7f4ee;
+  --color-surface: #fdfbf7;
+  --color-surface-container: #efe9df;
+  --color-surface-container-high: #e6dfd2;
 
-  /* Neutrals */
-  --color-ink: #111111;
-  --color-bg: #ffffff;
-  --color-surface: #ffffff;
-  --color-surface-container: #f3f2ee;
-  --color-surface-container-high: #e7e5df;
-  --color-on-surface: #111111;
-  --color-on-surface-variant: #3f3d3a;
-  --color-outline: #111111;
-  --color-outline-variant: #d6d1c7;
+  /* Text Roles (3 roles from warm ramp) */
+  --color-ink: #1f1b16;
+  --color-on-surface: #1f1b16;
+  --color-on-surface-variant: #5e554a;
+  --color-muted: #7b7266;
+
+  /* Accent (Terracotta Craft) */
+  --color-primary: #b4532a;
+  --color-primary-hover: #9a4320;
+  --color-on-primary: #fdfbf7;
+  --color-primary-container: #f6e7df;
+  --color-on-primary-container: #6e2d13;
+
+  --color-accent: #b4532a;
+  --color-on-accent: #fdfbf7;
+
+  /* Semantic Colors (Toned for warm ramp) */
+  --color-tertiary: #16794c;
+  --color-on-tertiary: #fdfbf7;
+  --color-tertiary-container: #e4f2eb;
+  --color-on-tertiary-container: #124d32;
+
+  --color-terracotta: #c23b3b;
+  --color-on-terracotta: #fdfbf7;
+  --color-terracotta-container: #fbe9e9;
+  --color-on-terracotta-container: #7a1f1f;
+
+  /* Hairlines & Subtle Elevation */
+  --color-outline: rgba(31, 27, 22, 0.12);
+  --color-outline-strong: rgba(31, 27, 22, 0.22);
+  --color-outline-variant: rgba(31, 27, 22, 0.08);
+  --border-thin: 1px solid var(--color-outline);
+  --border-thick: 1px solid var(--color-outline);
+
+  --shadow-btn: 0 1px 2px rgba(31, 27, 22, 0.06);
+  --shadow-btn-hover: 0 4px 12px rgba(31, 27, 22, 0.08);
+  --shadow-btn-active: 0 1px 2px rgba(31, 27, 22, 0.05);
+  --shadow-frame: 0 1px 3px rgba(31, 27, 22, 0.05);
+  --shadow-frame-hover: 0 8px 24px rgba(31, 27, 22, 0.07);
+  --shadow-frame-lg: 0 10px 28px rgba(31, 27, 22, 0.07);
 
   /* Typography */
-  --font-display: 'Alfa Slab One', Georgia, serif;
-  --font-body: 'Overpass', system-ui, -apple-system, sans-serif;
-  --font-label: 'Azeret Mono', ui-monospace, SFMono-Regular, monospace;
+  --font-display: 'Instrument Serif', Georgia, serif;
+  --font-body: 'Instrument Sans', system-ui, -apple-system, sans-serif;
+  --font-label: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
 
-  /* Fluid Type Scale via clamp() */
-  --text-display-lg: clamp(2.15rem, 4.4vw + 0.6rem, 3.65rem);
-  --text-headline-lg: clamp(1.75rem, 2.7vw + 0.6rem, 2.4rem);
-  --text-headline-md: clamp(1.3rem, 1.4vw + 0.7rem, 1.6rem);
-  --text-title-lg: clamp(1.1rem, 0.7vw + 0.85rem, 1.28rem);
-  --text-title-md: clamp(0.95rem, 0.4vw + 0.82rem, 1.05rem);
-  --text-body-lg: clamp(1rem, 0.4vw + 0.9rem, 1.15rem);
-  --text-body-md: clamp(0.9rem, 0.2vw + 0.85rem, 0.96rem);
-  --text-label-lg: clamp(0.8rem, 0.2vw + 0.72rem, 0.88rem);
-  --text-label-sm: clamp(0.68rem, 0.12vw + 0.64rem, 0.75rem);
+  /* Type Scale */
+  --text-display-lg: clamp(2.4rem, 4.2vw + 0.5rem, 4rem);
+  --text-headline-lg: clamp(1.75rem, 2.2vw + 0.4rem, 2.25rem);
+  --text-headline-md: clamp(1.25rem, 1.2vw + 0.5rem, 1.5rem);
+  --text-title-lg: clamp(1.05rem, 0.5vw + 0.85rem, 1.2rem);
+  --text-title-md: 1rem;
+  --text-body-lg: 1.0625rem;
+  --text-body-md: 0.9375rem;
+  --text-label-lg: 0.875rem;
+  --text-label-sm: 0.75rem;
 
-  /* Radii */
-  --radius-sm: 4px;
-  --radius-md: 8px;
-  --radius-lg: 12px;
+  /* Nested Radii */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 18px;
   --radius-full: 9999px;
 
-  /* Borders & Hard Offset Shadows */
-  --border-thin: 2px solid var(--color-outline);
-  --border-thick: 4px solid var(--color-outline);
-  --shadow-btn: 4px 4px 0 0 var(--color-ink);
-  --shadow-btn-hover: 6px 6px 0 0 var(--color-ink);
-  --shadow-btn-active: 2px 2px 0 0 var(--color-ink);
-  --shadow-frame: 6px 6px 0 0 var(--color-ink);
-  --shadow-frame-hover: 10px 10px 0 0 var(--color-ink);
-  --shadow-frame-lg: 10px 10px 0 0 var(--color-ink);
-
-  /* Spacing */
+  /* 4px Spacing Scale */
   --space-xs: 4px;
   --space-sm: 8px;
   --space-md: 16px;
   --space-lg: 24px;
   --space-xl: 32px;
-  --space-section: clamp(44px, 6vw, 80px);
+  --space-section: clamp(48px, 6vw, 88px);
   --container-max: 1280px;
   --page-pad: clamp(16px, 3vw, 32px);
 
-  /* Motion */
-  --ease-press: cubic-bezier(0.2, 0, 0, 1);
-  --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
-  --dur-press: 120ms;
-  --dur-fast: 200ms;
+  /* Motion (Single ease-out curve) */
+  --ease-press: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-bounce: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-press: 150ms;
+  --dur-fast: 180ms;
 
   /* Layers */
   --z-base: 1;
