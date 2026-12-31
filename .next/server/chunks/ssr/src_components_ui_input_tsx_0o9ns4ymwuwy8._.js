@@ -1,3 +1,0 @@
-module.exports=[66718,a=>{"use strict";var b=a.i(87924),c=a.i(72131),d=a.i(68114);let e=c.forwardRef(({className:a,...c},e)=>(0,b.jsx)("input",{ref:e,className:(0,d.f)("flex h-10 w-full rounded-[10px] border border-[rgba(31,27,22,0.2)] bg-[#fdfbf7] px-3.5 py-2 text-sm text-[#1f1b16] placeholder:text-[#7b7266] transition-[border-color,box-shadow] duration-150 focus-visible:outline-none focus-visible:border-[#b4532a] focus-visible:ring-3 focus-visible:ring-[#f6e7df] disabled:opacity-50",a),...c}));e.displayName="Input",a.s(["f",0,e])}];
-
-//# sourceMappingURL=src_components_ui_input_tsx_0o9ns4ymwuwy8._.js.map

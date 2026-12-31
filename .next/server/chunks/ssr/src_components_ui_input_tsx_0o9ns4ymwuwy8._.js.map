@@ -1,7 +1,0 @@
-{
-  "version": 3,
-  "sources": [],
-  "sections": [
-    {"offset": {"line": 0, "column": 39}, "map": {"version":3,"sources":["../../../../src/components/ui/input.tsx"],"sourcesContent":["import * as React from 'react';\nimport { cn } from '@/lib/utils';\n\nexport const Input = React.forwardRef<HTMLInputElement, React.InputHTMLAttributes<HTMLInputElement>>(\n  ({ className, ...props }, ref) => (\n    <input\n      ref={ref}\n      className={cn(\n        'flex h-10 w-full rounded-[10px] border border-[rgba(31,27,22,0.2)] bg-[#fdfbf7] px-3.5 py-2 text-sm text-[#1f1b16] placeholder:text-[#7b7266] transition-[border-color,box-shadow] duration-150 focus-visible:outline-none focus-visible:border-[#b4532a] focus-visible:ring-3 focus-visible:ring-[#f6e7df] disabled:opacity-50',\n        className\n      )}\n      {...props}\n    />\n  )\n);\nInput.displayName = 'Input';\n"],"names":["Input","className","props","ref","displayName"],"mappings":"iBAAA,EAAA,EAAA,CAAA,CAAA,OACA,EAAA,EAAA,CAAA,CAAA,OAEO,IAAMA,EAAQ,EAAA,UAAgB,CACnC,CAAC,WAAEC,CAAS,CAAE,GAAGC,EAAO,CAAEC,IACxB,CAAA,EAAA,EAAA,GAAA,EAAC,QAAA,CACCA,IAAKA,EACLF,UAAW,CAAA,EAAA,EAAA,CAAE,EACX,kUACAA,GAED,GAAGC,CAAK,IAIfF,EAAMI,WAAW,CAAG"}},
-    {"offset": {"line": 0, "column": 538}, "map": {"version":3,"sources":[],"names":[],"mappings":"A"}}]
-}
