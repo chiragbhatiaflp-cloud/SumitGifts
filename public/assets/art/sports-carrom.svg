@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 200" role="img" aria-label="Tournament Carrom Board, Striker, and Chess Pieces">
+  <rect width="400" height="200" fill="#FDE8E1"/>
+  <!-- Carrom Board -->
+  <g transform="translate(64,18)">
+    <rect x="8" y="8" width="164" height="164" rx="10" fill="#111111"/>
+    <rect x="0" y="0" width="164" height="164" rx="10" fill="#111111" stroke="#111111" stroke-width="4"/>
+    <rect x="14" y="14" width="136" height="136" rx="4" fill="#F7E4C3" stroke="#111111" stroke-width="3"/>
+    <!-- Pockets -->
+    <circle cx="24" cy="24" r="9" fill="#111111"/>
+    <circle cx="140" cy="24" r="9" fill="#111111"/>
+    <circle cx="24" cy="140" r="9" fill="#111111"/>
+    <circle cx="140" cy="140" r="9" fill="#111111"/>
+    <!-- Center Ring -->
+    <circle cx="82" cy="82" r="24" fill="none" stroke="#A83E1B" stroke-width="3"/>
+    <circle cx="82" cy="82" r="8" fill="#A83E1B" stroke="#111111" stroke-width="2"/>
+    <!-- Coins -->
+    <circle cx="68" cy="82" r="6" fill="#FFFFFF" stroke="#111111" stroke-width="2"/>
+    <circle cx="96" cy="82" r="6" fill="#111111"/>
+    <circle cx="82" cy="68" r="6" fill="#FFFFFF" stroke="#111111" stroke-width="2"/>
+    <circle cx="82" cy="96" r="6" fill="#111111"/>
+    <!-- Striker -->
+    <circle cx="82" cy="126" r="9" fill="#FFE135" stroke="#111111" stroke-width="3"/>
+  </g>
+  <!-- Chess Rook & Pawn -->
+  <g transform="translate(274,44)">
+    <rect x="8" y="8" width="54" height="118" rx="4" fill="#111111" opacity="0.25"/>
+    <path d="M10 120 H60 L54 96 H16 Z" fill="#1E40AF" stroke="#111111" stroke-width="4"/>
+    <rect x="18" y="42" width="34" height="54" fill="#1E40AF" stroke="#111111" stroke-width="4"/>
+    <path d="M10 42 H60 V14 H48 V26 H40 V14 H30 V26 H22 V14 H10 Z" fill="#1E40AF" stroke="#111111" stroke-width="4"/>
+  </g>
+  <g transform="translate(328,88)">
+    <circle cx="24" cy="22" r="14" fill="#FFE135" stroke="#111111" stroke-width="4"/>
+    <path d="M14 34 L6 80 H42 L34 34 Z" fill="#FFE135" stroke="#111111" stroke-width="4"/>
+    <rect x="2" y="76" width="44" height="10" rx="3" fill="#FFE135" stroke="#111111" stroke-width="4"/>
+  </g>
+</svg>

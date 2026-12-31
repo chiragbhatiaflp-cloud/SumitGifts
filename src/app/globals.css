@@ -1,0 +1,105 @@
+@import "tailwindcss";
+
+:root {
+  --font-serif: 'Instrument Serif', Georgia, serif;
+  --font-sans: 'Instrument Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+  --bg: #f7f4ee;
+  --surface: #fdfbf7;
+  --surface-raised: #efe9df;
+  --surface-high: #e6dfd2;
+  --ink: #1f1b16;
+  --ink-secondary: #5e554a;
+  --ink-muted: #7b7266;
+  --primary: #b4532a;
+  --primary-hover: #9a4320;
+  --primary-soft: #f6e7df;
+  --primary-soft-ink: #6e2d13;
+  --success: #16794c;
+  --success-soft: #e4f2eb;
+  --danger: #c23b3b;
+  --danger-soft: #fbe9e9;
+  --hairline: rgba(31, 27, 22, 0.12);
+  --hairline-strong: rgba(31, 27, 22, 0.24);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--bg);
+    color: var(--ink);
+  }
+
+  body {
+    background-color: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans), system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-serif), Georgia, serif;
+  }
+
+  .font-mono-num {
+    font-family: var(--font-mono), ui-monospace, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Marquee keyframes (respects prefers-reduced-motion) */
+@keyframes marquee-scroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 28s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee {
+    animation: none;
+  }
+}
+
+/* Tap anywhere -> Bold thick-bordered "GIFTS" burst */
+@keyframes gifts-burst {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -40%) scale(0.6) rotate(var(--rot, -6deg));
+  }
+  20% {
+    opacity: 1;
+    transform: translate(-50%, -75%) scale(1.08) rotate(var(--rot, -6deg));
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -135%) scale(0.95) rotate(var(--rot, -6deg));
+  }
+}
+
+.gifts-tap-burst {
+  position: fixed;
+  z-index: 9999;
+  pointer-events: none;
+  user-select: none;
+  padding: 4px 12px;
+  background: #fdfbf7;
+  color: #1f1b16;
+  border: 3px solid #1f1b16;
+  border-radius: 8px;
+  box-shadow: 3px 3px 0 0 #b4532a;
+  font-family: var(--font-sans), sans-serif;
+  font-weight: 800;
+  font-size: 0.9rem;
+  letter-spacing: 0.08em;
+  animation: gifts-burst 680ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}

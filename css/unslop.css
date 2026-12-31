@@ -165,12 +165,85 @@
 
 /* 4. Asymmetric Split Hero */
 .hero {
+  position: relative;
+  overflow: hidden;
   border-bottom: 1px solid var(--color-outline);
   padding-block: clamp(48px, 7vw, 96px);
 }
 
 .hero__grid {
+  position: relative;
+  z-index: 2;
   gap: clamp(32px, 5vw, 64px);
+}
+
+/* Hero Layered Background Motion Graphics (behind content, transform + opacity only) */
+.hero__motion-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.hero__motion-layer {
+  position: absolute;
+  color: var(--color-primary);
+  opacity: 0.16;
+  will-change: transform, opacity;
+}
+
+.hero__motion-layer--ribbon {
+  top: -6%;
+  right: -8%;
+  width: min(56vw, 640px);
+  color: var(--color-ink);
+  opacity: 0.1;
+}
+
+.hero__motion-layer--gift {
+  left: 3%;
+  bottom: 8%;
+  width: 170px;
+}
+
+.hero__motion-layer--mug {
+  left: 44%;
+  top: 10%;
+  width: 132px;
+  color: var(--color-ink);
+  opacity: 0.12;
+}
+
+.hero__motion-layer--tag {
+  right: 4%;
+  bottom: 6%;
+  width: 120px;
+}
+
+@media (max-width: 767px) {
+  .hero__motion-layer {
+    opacity: 0.09;
+  }
+
+  .hero__motion-layer--mug {
+    display: none;
+  }
+
+  .hero__motion-layer--gift {
+    width: 112px;
+    bottom: 4%;
+  }
+
+  .hero__motion-layer--tag {
+    width: 88px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__motion-layer {
+    transform: none !important;
+  }
 }
 
 .hero__title {

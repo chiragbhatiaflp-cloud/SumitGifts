@@ -108,6 +108,29 @@
   <main id="top">
     <!-- HERO SECTION -->
     <section class="hero bg-grid" aria-labelledby="hero-heading">
+      <!-- Layered Background Motion Graphics (behind hero content) -->
+      <div class="hero__motion-bg" id="hero-motion-bg" aria-hidden="true">
+        <svg class="hero__motion-layer hero__motion-layer--ribbon" data-depth="0.2" viewBox="0 0 600 600" fill="none">
+          <path d="M-40 420 C 120 260, 320 340, 560 120" stroke="currentColor" stroke-width="2" stroke-dasharray="6 8"/>
+          <circle cx="430" cy="180" r="140" fill="currentColor" fill-opacity="0.06"/>
+        </svg>
+        <svg class="hero__motion-layer hero__motion-layer--gift" data-depth="0.45" viewBox="0 0 220 220" fill="none">
+          <rect x="28" y="76" width="164" height="116" rx="14" stroke="currentColor" stroke-width="2"/>
+          <rect x="18" y="54" width="184" height="28" rx="8" stroke="currentColor" stroke-width="2"/>
+          <line x1="110" y1="54" x2="110" y2="192" stroke="currentColor" stroke-width="2"/>
+          <path d="M110 54 C 86 24, 56 36, 76 54 M110 54 C 134 24, 164 36, 144 54" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <svg class="hero__motion-layer hero__motion-layer--mug" data-depth="0.7" viewBox="0 0 180 180" fill="none">
+          <rect x="34" y="48" width="88" height="96" rx="12" stroke="currentColor" stroke-width="2"/>
+          <path d="M122 68 H138 C150 68 156 76 156 90 C156 104 150 112 138 112 H122" stroke="currentColor" stroke-width="2"/>
+          <path d="M62 28 Q 68 16, 62 6 M88 28 Q 94 16, 88 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <svg class="hero__motion-layer hero__motion-layer--tag" data-depth="0.95" viewBox="0 0 160 160" fill="none">
+          <path d="M32 48 L88 24 L132 68 L76 124 L32 80 Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+          <circle cx="80" cy="54" r="6" stroke="currentColor" stroke-width="2"/>
+        </svg>
+      </div>
+
       <div class="container hero__grid">
         <div class="hero__copy">
           <span class="badge badge--thick badge--accent" role="status">

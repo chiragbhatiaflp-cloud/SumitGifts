@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 200" role="img" aria-label="Twin Carbon Badminton Rackets and Shuttlecocks">
+  <rect width="400" height="200" fill="#DBEAFE"/>
+  <line x1="0" y1="158" x2="400" y2="158" stroke="#111111" stroke-width="4"/>
+  <rect x="0" y="158" width="400" height="42" fill="#FFE135"/>
+  <!-- Racket Left -->
+  <g transform="translate(78,24) rotate(-26)">
+    <ellipse cx="42" cy="52" rx="34" ry="48" fill="#FFFFFF" opacity="0.7" stroke="#111111" stroke-width="7"/>
+    <line x1="24" y1="16" x2="24" y2="88" stroke="#1E40AF" stroke-width="2"/>
+    <line x1="42" y1="4" x2="42" y2="100" stroke="#1E40AF" stroke-width="2"/>
+    <line x1="60" y1="16" x2="60" y2="88" stroke="#1E40AF" stroke-width="2"/>
+    <line x1="10" y1="36" x2="74" y2="36" stroke="#1E40AF" stroke-width="2"/>
+    <line x1="8" y1="52" x2="76" y2="52" stroke="#1E40AF" stroke-width="2"/>
+    <line x1="10" y1="68" x2="74" y2="68" stroke="#1E40AF" stroke-width="2"/>
+    <rect x="38" y="98" width="8" height="54" fill="#15803D" stroke="#111111" stroke-width="3"/>
+    <rect x="35" y="148" width="14" height="32" rx="3" fill="#111111"/>
+  </g>
+  <!-- Racket Right -->
+  <g transform="translate(230,28) rotate(26)">
+    <ellipse cx="42" cy="52" rx="34" ry="48" fill="#FFFFFF" opacity="0.7" stroke="#111111" stroke-width="7"/>
+    <line x1="24" y1="16" x2="24" y2="88" stroke="#A83E1B" stroke-width="2"/>
+    <line x1="42" y1="4" x2="42" y2="100" stroke="#A83E1B" stroke-width="2"/>
+    <line x1="60" y1="16" x2="60" y2="88" stroke="#A83E1B" stroke-width="2"/>
+    <line x1="10" y1="36" x2="74" y2="36" stroke="#A83E1B" stroke-width="2"/>
+    <line x1="8" y1="52" x2="76" y2="52" stroke="#A83E1B" stroke-width="2"/>
+    <line x1="10" y1="68" x2="74" y2="68" stroke="#A83E1B" stroke-width="2"/>
+    <rect x="38" y="98" width="8" height="54" fill="#1E40AF" stroke="#111111" stroke-width="3"/>
+    <rect x="35" y="148" width="14" height="32" rx="3" fill="#111111"/>
+  </g>
+  <!-- Shuttlecock -->
+  <g transform="translate(174,78)">
+    <polygon points="4,40 48,40 40,0 12,0" fill="#FFFFFF" stroke="#111111" stroke-width="4" stroke-linejoin="round"/>
+    <line x1="20" y1="2" x2="16" y2="40" stroke="#111111" stroke-width="2.5"/>
+    <line x1="26" y1="2" x2="26" y2="40" stroke="#111111" stroke-width="2.5"/>
+    <line x1="32" y1="2" x2="36" y2="40" stroke="#111111" stroke-width="2.5"/>
+    <rect x="8" y="34" width="36" height="7" fill="#1E40AF" stroke="#111111" stroke-width="3"/>
+    <path d="M12 41 Q26 66 40 41 Z" fill="#FFE135" stroke="#111111" stroke-width="4"/>
+  </g>
+</svg>

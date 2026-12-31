@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 320" role="img" aria-label="Kashmir willow cricket bat, red leather ball, badminton rackets, and shuttlecock">
+  <defs>
+    <pattern id="stripe-sports" width="20" height="20" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+      <line x1="0" y1="0" x2="0" y2="20" stroke="#FFFFFF" stroke-width="8" opacity="0.14"/>
+    </pattern>
+  </defs>
+  <rect width="480" height="320" fill="#15803D"/>
+  <rect width="480" height="320" fill="url(#stripe-sports)"/>
+  <circle cx="240" cy="170" r="118" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-dasharray="10 8" opacity="0.5"/>
+
+  <!-- Badminton Racket 1 -->
+  <g transform="translate(278,34) rotate(24)">
+    <ellipse cx="48" cy="64" rx="44" ry="60" fill="#FFFFFF" opacity="0.18" stroke="#111111" stroke-width="9"/>
+    <ellipse cx="48" cy="64" rx="44" ry="60" fill="none" stroke="#FFE135" stroke-width="4"/>
+    <g stroke="#111111" stroke-width="2" opacity="0.7">
+      <line x1="26" y1="16" x2="26" y2="112"/><line x1="48" y1="4" x2="48" y2="124"/><line x1="70" y1="16" x2="70" y2="112"/>
+      <line x1="8" y1="44" x2="88" y2="44"/><line x1="4" y1="64" x2="92" y2="64"/><line x1="8" y1="84" x2="88" y2="84"/>
+    </g>
+    <rect x="43" y="122" width="10" height="86" fill="#1E40AF" stroke="#111111" stroke-width="4"/>
+    <rect x="40" y="204" width="16" height="48" rx="4" fill="#111111"/>
+  </g>
+
+  <!-- Cricket Bat -->
+  <g transform="translate(108,82) rotate(-20)">
+    <rect x="10" y="10" width="66" height="196" rx="12" fill="#111111"/>
+    <rect x="0" y="0" width="66" height="196" rx="12" fill="#F2C887" stroke="#111111" stroke-width="5"/>
+    <rect x="22" y="-82" width="22" height="88" rx="4" fill="#1E40AF" stroke="#111111" stroke-width="4"/>
+    <line x1="22" y1="-60" x2="44" y2="-60" stroke="#FFE135" stroke-width="4"/>
+    <line x1="22" y1="-40" x2="44" y2="-40" stroke="#FFE135" stroke-width="4"/>
+    <line x1="22" y1="-20" x2="44" y2="-20" stroke="#FFE135" stroke-width="4"/>
+    <line x1="33" y1="22" x2="33" y2="168" stroke="#111111" stroke-width="4" opacity="0.3"/>
+    <rect x="6" y="72" width="54" height="36" rx="4" fill="#111111"/>
+    <text x="33" y="96" font-family="monospace" font-size="14" font-weight="700" text-anchor="middle" fill="#FFE135">SG</text>
+    <rect x="0" y="176" width="66" height="20" rx="4" fill="#111111"/>
+  </g>
+
+  <!-- Cricket Ball -->
+  <g transform="translate(226,204)">
+    <circle cx="42" cy="42" r="36" fill="#111111"/>
+    <circle cx="34" cy="34" r="36" fill="#A83E1B" stroke="#111111" stroke-width="5"/>
+    <path d="M12 12 Q38 34, 56 56" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-dasharray="6 5"/>
+    <circle cx="22" cy="24" r="6" fill="#FFFFFF" opacity="0.35"/>
+  </g>
+
+  <!-- Shuttlecock -->
+  <g transform="translate(364,196) rotate(-28)">
+    <polygon points="10,48 58,48 48,0 20,0" fill="#FFFFFF" stroke="#111111" stroke-width="4" stroke-linejoin="round"/>
+    <line x1="26" y1="2" x2="22" y2="48" stroke="#111111" stroke-width="3"/>
+    <line x1="34" y1="2" x2="34" y2="48" stroke="#111111" stroke-width="3"/>
+    <line x1="42" y1="2" x2="46" y2="48" stroke="#111111" stroke-width="3"/>
+    <rect x="14" y="42" width="40" height="8" fill="#FFE135" stroke="#111111" stroke-width="3"/>
+    <path d="M18 50 Q34 80, 50 50 Z" fill="#FFE135" stroke="#111111" stroke-width="4"/>
+  </g>
+</svg>

@@ -631,6 +631,57 @@
       });
     }
 
+    // Hero Layered Background Motion Graphics (ScrollTrigger scrub, transform + opacity only)
+    var heroEl = document.querySelector('.hero');
+    var heroLayers = gsap.utils.toArray('.hero__motion-layer');
+    if (heroEl && heroLayers.length > 0 && !prefersReduced()) {
+      var mmHero = gsap.matchMedia();
+
+      mmHero.add('(min-width: 768px)', function () {
+        heroLayers.forEach(function (layer, idx) {
+          var depth = parseFloat(layer.getAttribute('data-depth') || '0.4');
+          gsap.fromTo(
+            layer,
+            { y: 0, x: 0, rotation: 0 },
+            {
+              y: Math.round(-110 * depth),
+              x: idx % 2 === 0 ? Math.round(24 * depth) : Math.round(-20 * depth),
+              rotation: idx % 2 === 0 ? 6 : -6,
+              opacity: 0.06,
+              ease: 'none',
+              scrollTrigger: {
+                trigger: heroEl,
+                start: 'top top',
+                end: 'bottom top',
+                scrub: 1.1
+              }
+            }
+          );
+        });
+      });
+
+      mmHero.add('(max-width: 767px)', function () {
+        heroLayers.forEach(function (layer) {
+          var depth = parseFloat(layer.getAttribute('data-depth') || '0.4');
+          gsap.fromTo(
+            layer,
+            { y: 0 },
+            {
+              y: Math.round(-42 * depth),
+              opacity: 0.04,
+              ease: 'none',
+              scrollTrigger: {
+                trigger: heroEl,
+                start: 'top top',
+                end: 'bottom top',
+                scrub: 1.0
+              }
+            }
+          );
+        });
+      });
+    }
+
     // Refresh after fonts & images load so pin heights are exact
     global.addEventListener('load', function () {
       ScrollTrigger.refresh();
